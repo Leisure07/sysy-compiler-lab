@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SysY · 编译实验室</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap bar">
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#087e70"/><path d="M13 11l-7 7 7 7m10-14 7 7-7 7M20 8l-4 20" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>SysY <span>编译实验室</span></div>
+<nav><button class="active">编译工作台</button><button>测试中心</button><button>实验指南</button></nav>
+<div class="version">SysY 2022</div></div></header>
+<main class="wrap">
+<section>
+<div id="stages" role="group" aria-label="实验分组">
+<button><b>4.1</b>规范与接口</button>
+<button><b>4.2</b>词法分析</button>
+<button><b>4.3</b>语法分析</button>
+<button><b>4.4</b>语义与中间代码</button>
+<button><b>4.5</b>目标代码与优化</button>
+</div>
+<div class="lesson"><span id="hint"></span><button id="prev">← 上一组</button><button id="next">下一组 →</button></div>
+<div class="toolbar"><label>示例程序　<select id="examples"></select></label>
+<button id="reset" title="恢复当前示例">↺　重置</button>
+<button id="save">↓　导出结果</button>
+<button class="primary" id="run"><svg width="14" height="14" viewBox="0 0 14 14"><path fill="currentColor" d="M2 1L13 7 2 13Z"/></svg> 编译运行 <kbd>Ctrl ↵</kbd></button></div>
+<div class="panels">
+<article class="editor"><div class="file"><b><i>Sy</i> <span id="filename"></span></b><small id="position"></small></div>
+<div class="code"><pre id="lines"></pre><div class="stack"><pre id="highlight"></pre><textarea spellcheck="false" wrap="off" aria-label="SysY 源码" id="src"></textarea></div></div>
+<div class="stdin"><label for="input">标准输入 <small>STDIN</small></label><textarea id="input" spellcheck="false" placeholder="无需输入时留空"></textarea></div></article>
+<article class="detail"><div id="tabs"><button>词法分析</button><button>语法树</button><button>符号表</button><button>中间代码</button><button id="focusTab">接口概览</button></div>
+<div id="meta"></div><div id="view"></div></article>
+</div>
+<article class="console"><div class="status"><strong>运行结果</strong><span id="badge"></span><small id="stats"></small></div><pre id="output"></pre></article>
+</section>
+<section hidden><div class="toolbar"><h2>测试中心</h2><button class="primary" id="batch">▷　全部测试</button></div>
+<article><div id="summary">运行测试可比较标准输出、退出值和诊断类别。</div><div class="scroll"><table id="results"></table></div></article></section>
+<section hidden><h2>实验指南</h2><article class="guide">
+<h3>4.1　规范与接口</h3><p>选择「递归 · 斐波那契」，输入 7，点击编译运行。程序依次生成 Token、AST、符号表和带类型的三地址码，再由解释器执行。导出结果可保存当前源程序与各阶段产物。</p>
+<h3>4.2　词法分析</h3><p>在「算术与进制」中查看 010 和 0x3 的值与行列号。把 010 改成 09，观察 A 类错误。</p>
+<h3>4.3　语法分析</h3><p>选择「算术与进制」，展开语法树，观察乘法如何成为加法的子节点。删去分号再编译，检查 B 类错误的位置。</p>
+<h3>4.4　语义检查与中间代码</h3><p>用「块作用域」查看两个 x 的存储编号。用「二维数组」检查 addr 的步长和 f2i 指令。用「短路求值」将 0 &amp;&amp; tick() 改成 1 &amp;&amp; tick()，比较调用次数和输出。到测试中心运行全部正反例，点击名称可载入源码。</p>
+<h3>4.5　目标代码与优化分析</h3><p>选择「目标分析 · 5」。原式 (5 + 0) + 3 × 4 得到 17。教材中的 RV64 版本经代数化简与常量折叠后可用 addiw a0, a0, 12 和 ret 完成。页面执行本项目的中间代码，汇编采用人工跟踪。完整记录见 <a href="README.md">实验说明</a>。</p></article></section>
+</main>
+<script src="compiler.js"></script><script src="cases.js"></script><script src="ui.js"></script>
+</html>

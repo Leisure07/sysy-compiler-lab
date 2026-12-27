@@ -1,0 +1,2481 @@
+{
+  "node": "v22.18.0",
+  "gcc": "gcc (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 16.2.0",
+  "records": [
+    {
+      "name": "factorial",
+      "expected": [
+        "120\n",
+        0
+      ],
+      "actual": [
+        "120\n",
+        0
+      ],
+      "pass": true,
+      "input": "",
+      "steps": 48,
+      "calls": {
+        "fact": 5,
+        "putint": 1,
+        "putch": 1
+      }
+    },
+    {
+      "name": "sum_array",
+      "expected": [
+        "15\n",
+        0
+      ],
+      "actual": [
+        "15\n",
+        0
+      ],
+      "pass": true,
+      "input": "",
+      "steps": 83,
+      "calls": {
+        "putint": 1,
+        "putch": 1
+      }
+    },
+    {
+      "name": "max_min",
+      "expected": [
+        "5 1\n",
+        0
+      ],
+      "actual": [
+        "5 1\n",
+        0
+      ],
+      "pass": true,
+      "input": "",
+      "steps": 123,
+      "calls": {
+        "putint": 2,
+        "putch": 2
+      }
+    },
+    {
+      "name": "getint_demo",
+      "expected": [
+        "720\n",
+        0
+      ],
+      "actual": [
+        "720\n",
+        0
+      ],
+      "pass": true,
+      "input": "6\n",
+      "steps": 59,
+      "calls": {
+        "getint": 1,
+        "fact": 6,
+        "putint": 1,
+        "putch": 1
+      }
+    },
+    {
+      "name": "float_array",
+      "expected": [
+        "0x1.cp+2\n",
+        0
+      ],
+      "actual": [
+        "0x1.cp+2\n",
+        0
+      ],
+      "pass": true,
+      "input": "",
+      "steps": 139,
+      "calls": {
+        "sum": 1,
+        "putfloat": 1,
+        "putch": 1
+      }
+    },
+    {
+      "name": "short_circuit",
+      "expected": [
+        "0\n",
+        0
+      ],
+      "actual": [
+        "0\n",
+        0
+      ],
+      "pass": true,
+      "input": "",
+      "steps": 10,
+      "calls": {
+        "putint": 1,
+        "putch": 1
+      }
+    },
+    {
+      "name": "tick",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "global_zero",
+      "expected": [
+        "1\n",
+        0
+      ],
+      "actual": [
+        "1\n",
+        0
+      ],
+      "pass": true,
+      "input": "",
+      "steps": 9,
+      "calls": {
+        "putint": 1,
+        "putch": 1
+      }
+    },
+    {
+      "name": "conversion",
+      "expected": [
+        "0x1.4p+2 1\n",
+        0
+      ],
+      "actual": [
+        "0x1.4p+2 1\n",
+        0
+      ],
+      "pass": true,
+      "input": "",
+      "steps": 12,
+      "calls": {
+        "putfloat": 1,
+        "putch": 2,
+        "putint": 1
+      }
+    },
+    {
+      "name": "io_numbers",
+      "expected": [
+        "3: 0x1.9p+6 0x1.8p+1 -0x1.4p+1\n",
+        0
+      ],
+      "actual": [
+        "3: 0x1.9p+6 0x1.8p+1 -0x1.4p+1\n",
+        0
+      ],
+      "pass": true,
+      "input": "3 1e2 0x1.8p+1 -2.5\n",
+      "steps": 7,
+      "calls": {
+        "getfarray": 1,
+        "putfarray": 1
+      }
+    },
+    {
+      "name": "const_break",
+      "expected": [
+        "8\n",
+        0
+      ],
+      "actual": [
+        "8\n",
+        0
+      ],
+      "pass": true,
+      "input": "",
+      "steps": 97,
+      "calls": {
+        "putint": 1,
+        "putch": 1
+      }
+    },
+    {
+      "name": "arithmetic",
+      "expected": [
+        "19",
+        0
+      ],
+      "actual": [
+        "19",
+        0
+      ],
+      "pass": true,
+      "input": "",
+      "steps": 7,
+      "calls": {
+        "putint": 1
+      }
+    },
+    {
+      "name": "branch",
+      "expected": [
+        "8",
+        0
+      ],
+      "actual": [
+        "8",
+        0
+      ],
+      "pass": true,
+      "input": "-8\n",
+      "steps": 11,
+      "calls": {
+        "getint": 1,
+        "putint": 1
+      }
+    },
+    {
+      "name": "odd_sum",
+      "expected": [
+        "9",
+        0
+      ],
+      "actual": [
+        "9",
+        0
+      ],
+      "pass": true,
+      "input": "",
+      "steps": 109,
+      "calls": {
+        "putint": 1
+      }
+    },
+    {
+      "name": "fib",
+      "expected": [
+        "13\n",
+        0
+      ],
+      "actual": [
+        "13\n",
+        0
+      ],
+      "pass": true,
+      "input": "7\n",
+      "steps": 353,
+      "calls": {
+        "getint": 1,
+        "fib": 41,
+        "putint": 1,
+        "putch": 1
+      }
+    },
+    {
+      "name": "matrix",
+      "expected": [
+        "5",
+        0
+      ],
+      "actual": [
+        "5",
+        0
+      ],
+      "pass": true,
+      "input": "",
+      "steps": 19,
+      "calls": {
+        "diag": 1,
+        "putint": 1
+      }
+    },
+    {
+      "name": "scope",
+      "expected": [
+        "31",
+        0
+      ],
+      "actual": [
+        "31",
+        0
+      ],
+      "pass": true,
+      "input": "",
+      "steps": 9,
+      "calls": {
+        "putint": 2
+      }
+    },
+    {
+      "name": "array_io",
+      "expected": [
+        "3: 5 8 9\n",
+        0
+      ],
+      "actual": [
+        "3: 5 8 9\n",
+        0
+      ],
+      "pass": true,
+      "input": "3 5 8 9\n",
+      "steps": 7,
+      "calls": {
+        "getarray": 1,
+        "putarray": 1
+      }
+    },
+    {
+      "name": "rv_0",
+      "expected": [
+        "12\n",
+        0
+      ],
+      "actual": [
+        "12\n",
+        0
+      ],
+      "pass": true,
+      "input": "0\n",
+      "steps": 19,
+      "calls": {
+        "getint": 1,
+        "f": 1,
+        "putint": 1,
+        "putch": 1
+      }
+    },
+    {
+      "name": "rv_5",
+      "expected": [
+        "17\n",
+        0
+      ],
+      "actual": [
+        "17\n",
+        0
+      ],
+      "pass": true,
+      "input": "5\n",
+      "steps": 19,
+      "calls": {
+        "getint": 1,
+        "f": 1,
+        "putint": 1,
+        "putch": 1
+      }
+    },
+    {
+      "name": "rv_-5",
+      "expected": [
+        "7\n",
+        0
+      ],
+      "actual": [
+        "7\n",
+        0
+      ],
+      "pass": true,
+      "input": "-5\n",
+      "steps": 19,
+      "calls": {
+        "getint": 1,
+        "f": 1,
+        "putint": 1,
+        "putch": 1
+      }
+    },
+    {
+      "name": "rv_100",
+      "expected": [
+        "112\n",
+        0
+      ],
+      "actual": [
+        "112\n",
+        0
+      ],
+      "pass": true,
+      "input": "100\n",
+      "steps": 19,
+      "calls": {
+        "getint": 1,
+        "f": 1,
+        "putint": 1,
+        "putch": 1
+      }
+    },
+    {
+      "name": "E1",
+      "expected": 1,
+      "actual": 1,
+      "pass": true,
+      "message": "Error type 1 at Line 2:5 · 变量未声明 x"
+    },
+    {
+      "name": "E2",
+      "expected": 2,
+      "actual": 2,
+      "pass": true,
+      "message": "Error type 2 at Line 2:11 · 重复定义 x"
+    },
+    {
+      "name": "E3",
+      "expected": 3,
+      "actual": 3,
+      "pass": true,
+      "message": "Error type 3 at Line 2:5 · 函数未定义 absent"
+    },
+    {
+      "name": "E4",
+      "expected": 4,
+      "actual": 4,
+      "pass": true,
+      "message": "Error type 4 at Line 1:24 · 重复定义 f"
+    },
+    {
+      "name": "E5",
+      "expected": 5,
+      "actual": 5,
+      "pass": true,
+      "message": "Error type 5 at Line 2:12 · 变量不可调用 x"
+    },
+    {
+      "name": "E6",
+      "expected": 6,
+      "actual": 6,
+      "pass": true,
+      "message": "Error type 6 at Line 2:12 · 函数名不能作为变量 putch"
+    },
+    {
+      "name": "E7",
+      "expected": 7,
+      "actual": 7,
+      "pass": true,
+      "message": "Error type 7 at Line 2:17 · 下标必须为整数"
+    },
+    {
+      "name": "E8",
+      "expected": 8,
+      "actual": 8,
+      "pass": true,
+      "message": "Error type 8 at Line 2:12 · 下标数量超过维数"
+    },
+    {
+      "name": "E9",
+      "expected": 9,
+      "actual": 9,
+      "pass": true,
+      "message": "Error type 9 at Line 2:5 · 实参数量错误 putint"
+    },
+    {
+      "name": "E10",
+      "expected": 10,
+      "actual": 10,
+      "pass": true,
+      "message": "Error type 10 at Line 1:10 · 返回值与函数声明不匹配"
+    },
+    {
+      "name": "E11",
+      "expected": 11,
+      "actual": 11,
+      "pass": true,
+      "message": "Error type 11 at Line 2:20 · 需要数值标量"
+    },
+    {
+      "name": "E12",
+      "expected": 12,
+      "actual": 12,
+      "pass": true,
+      "message": "Error type 12 at Line 2:15 · 不能对数组整体赋值"
+    },
+    {
+      "name": "E13",
+      "expected": 13,
+      "actual": 13,
+      "pass": true,
+      "message": "Error type 13 at Line 2:20 · 不能修改常量"
+    },
+    {
+      "name": "negative_34",
+      "expected": "A",
+      "actual": "A",
+      "pass": true,
+      "message": "Error type A at Line 2:5 · 非法字符 @"
+    },
+    {
+      "name": "negative_35",
+      "expected": "A",
+      "actual": "A",
+      "pass": true,
+      "message": "Error type A at Line 2:5 · 块注释未闭合"
+    },
+    {
+      "name": "negative_36",
+      "expected": "A",
+      "actual": "A",
+      "pass": true,
+      "message": "Error type A at Line 2:5 · 非法数值"
+    },
+    {
+      "name": "negative_37",
+      "expected": "A",
+      "actual": "A",
+      "pass": true,
+      "message": "Error type A at Line 2:5 · 非法数值"
+    },
+    {
+      "name": "negative_38",
+      "expected": "A",
+      "actual": "A",
+      "pass": true,
+      "message": "Error type A at Line 2:5 · 数值越界"
+    },
+    {
+      "name": "negative_39",
+      "expected": "B",
+      "actual": "B",
+      "pass": true,
+      "message": "Error type B at Line 2:11 · 需要标识符"
+    },
+    {
+      "name": "negative_40",
+      "expected": "B",
+      "actual": "B",
+      "pass": true,
+      "message": "Error type B at Line 2:12 · 需要 ]，读到 ;"
+    },
+    {
+      "name": "negative_41",
+      "expected": "B",
+      "actual": "B",
+      "pass": true,
+      "message": "Error type B at Line 3:5 · 需要 ;，读到 return"
+    },
+    {
+      "name": "negative_42",
+      "expected": "B",
+      "actual": "B",
+      "pass": true,
+      "message": "Error type B at Line 2:12 · 需要 ;，读到 <"
+    },
+    {
+      "name": "negative_43",
+      "expected": 13,
+      "actual": 13,
+      "pass": true,
+      "message": "Error type 13 at Line 2:5 · break 只能用于循环"
+    },
+    {
+      "name": "negative_44",
+      "expected": 13,
+      "actual": 13,
+      "pass": true,
+      "message": "Error type 13 at Line 2:5 · continue 只能用于循环"
+    },
+    {
+      "name": "negative_45",
+      "expected": 13,
+      "actual": 13,
+      "pass": true,
+      "message": "Error type 13 at Line 2:11 · 维度须为正整数常量"
+    },
+    {
+      "name": "negative_46",
+      "expected": 13,
+      "actual": 13,
+      "pass": true,
+      "message": "Error type 13 at Line 2:19 · 需要已定义的常量"
+    },
+    {
+      "name": "negative_47",
+      "expected": 13,
+      "actual": 13,
+      "pass": true,
+      "message": "Error type 13 at Line 2:17 · 初始化元素过多"
+    },
+    {
+      "name": "negative_48",
+      "expected": 9,
+      "actual": 9,
+      "pass": true,
+      "message": "Error type 9 at Line 2:24 · 数组形参类型或维度不匹配"
+    },
+    {
+      "name": "lex1",
+      "expected": "intmain(){return0;}",
+      "actual": "intmain(){return0;}",
+      "pass": true,
+      "tokens": [
+        {
+          "line": 1,
+          "col": 1,
+          "text": "int",
+          "kind": "INT"
+        },
+        {
+          "line": 1,
+          "col": 5,
+          "text": "main",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 9,
+          "text": "(",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 10,
+          "text": ")",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 11,
+          "text": "{",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 12,
+          "text": "return",
+          "kind": "RETURN"
+        },
+        {
+          "line": 1,
+          "col": 19,
+          "text": "0",
+          "kind": "INT_CONST",
+          "value": 0
+        },
+        {
+          "line": 1,
+          "col": 20,
+          "text": ";",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 21,
+          "text": "}",
+          "kind": "OP"
+        }
+      ]
+    },
+    {
+      "name": "lex2",
+      "expected": "constintN=10;inta[N];",
+      "actual": "constintN=10;inta[N];",
+      "pass": true,
+      "tokens": [
+        {
+          "line": 1,
+          "col": 1,
+          "text": "const",
+          "kind": "CONST"
+        },
+        {
+          "line": 1,
+          "col": 7,
+          "text": "int",
+          "kind": "INT"
+        },
+        {
+          "line": 1,
+          "col": 11,
+          "text": "N",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 12,
+          "text": "=",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 13,
+          "text": "10",
+          "kind": "INT_CONST",
+          "value": 10
+        },
+        {
+          "line": 1,
+          "col": 15,
+          "text": ";",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 16,
+          "text": "int",
+          "kind": "INT"
+        },
+        {
+          "line": 1,
+          "col": 20,
+          "text": "a",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 21,
+          "text": "[",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 22,
+          "text": "N",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 23,
+          "text": "]",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 24,
+          "text": ";",
+          "kind": "OP"
+        }
+      ]
+    },
+    {
+      "name": "lex3",
+      "expected": "if(x>0)y=1;elsey=-1;",
+      "actual": "if(x>0)y=1;elsey=-1;",
+      "pass": true,
+      "tokens": [
+        {
+          "line": 1,
+          "col": 1,
+          "text": "if",
+          "kind": "IF"
+        },
+        {
+          "line": 1,
+          "col": 3,
+          "text": "(",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 4,
+          "text": "x",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 5,
+          "text": ">",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 6,
+          "text": "0",
+          "kind": "INT_CONST",
+          "value": 0
+        },
+        {
+          "line": 1,
+          "col": 7,
+          "text": ")",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 8,
+          "text": "y",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 9,
+          "text": "=",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 10,
+          "text": "1",
+          "kind": "INT_CONST",
+          "value": 1
+        },
+        {
+          "line": 1,
+          "col": 11,
+          "text": ";",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 12,
+          "text": "else",
+          "kind": "ELSE"
+        },
+        {
+          "line": 1,
+          "col": 17,
+          "text": "y",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 18,
+          "text": "=",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 19,
+          "text": "-",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 20,
+          "text": "1",
+          "kind": "INT_CONST",
+          "value": 1
+        },
+        {
+          "line": 1,
+          "col": 21,
+          "text": ";",
+          "kind": "OP"
+        }
+      ]
+    },
+    {
+      "name": "lex4",
+      "expected": "while(i<100)i=i+1;",
+      "actual": "while(i<100)i=i+1;",
+      "pass": true,
+      "tokens": [
+        {
+          "line": 1,
+          "col": 1,
+          "text": "while",
+          "kind": "WHILE"
+        },
+        {
+          "line": 1,
+          "col": 6,
+          "text": "(",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 7,
+          "text": "i",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 8,
+          "text": "<",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 9,
+          "text": "100",
+          "kind": "INT_CONST",
+          "value": 100
+        },
+        {
+          "line": 1,
+          "col": 12,
+          "text": ")",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 13,
+          "text": "i",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 14,
+          "text": "=",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 15,
+          "text": "i",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 16,
+          "text": "+",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 17,
+          "text": "1",
+          "kind": "INT_CONST",
+          "value": 1
+        },
+        {
+          "line": 1,
+          "col": 18,
+          "text": ";",
+          "kind": "OP"
+        }
+      ]
+    },
+    {
+      "name": "lex5",
+      "expected": "intfact(intn){if(n<=1)return1;returnn*fact(n-1);}intmain(){putint(fact(5));putch(10);return0;}",
+      "actual": "intfact(intn){if(n<=1)return1;returnn*fact(n-1);}intmain(){putint(fact(5));putch(10);return0;}",
+      "pass": true,
+      "tokens": [
+        {
+          "line": 1,
+          "col": 1,
+          "text": "int",
+          "kind": "INT"
+        },
+        {
+          "line": 1,
+          "col": 5,
+          "text": "fact",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 9,
+          "text": "(",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 10,
+          "text": "int",
+          "kind": "INT"
+        },
+        {
+          "line": 1,
+          "col": 14,
+          "text": "n",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 15,
+          "text": ")",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 16,
+          "text": "{",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 17,
+          "text": "if",
+          "kind": "IF"
+        },
+        {
+          "line": 1,
+          "col": 19,
+          "text": "(",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 20,
+          "text": "n",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 21,
+          "text": "<=",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 23,
+          "text": "1",
+          "kind": "INT_CONST",
+          "value": 1
+        },
+        {
+          "line": 1,
+          "col": 24,
+          "text": ")",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 25,
+          "text": "return",
+          "kind": "RETURN"
+        },
+        {
+          "line": 1,
+          "col": 32,
+          "text": "1",
+          "kind": "INT_CONST",
+          "value": 1
+        },
+        {
+          "line": 1,
+          "col": 33,
+          "text": ";",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 34,
+          "text": "return",
+          "kind": "RETURN"
+        },
+        {
+          "line": 1,
+          "col": 41,
+          "text": "n",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 42,
+          "text": "*",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 43,
+          "text": "fact",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 47,
+          "text": "(",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 48,
+          "text": "n",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 49,
+          "text": "-",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 50,
+          "text": "1",
+          "kind": "INT_CONST",
+          "value": 1
+        },
+        {
+          "line": 1,
+          "col": 51,
+          "text": ")",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 52,
+          "text": ";",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 53,
+          "text": "}",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 55,
+          "text": "int",
+          "kind": "INT"
+        },
+        {
+          "line": 1,
+          "col": 59,
+          "text": "main",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 63,
+          "text": "(",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 64,
+          "text": ")",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 65,
+          "text": "{",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 66,
+          "text": "putint",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 72,
+          "text": "(",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 73,
+          "text": "fact",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 77,
+          "text": "(",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 78,
+          "text": "5",
+          "kind": "INT_CONST",
+          "value": 5
+        },
+        {
+          "line": 1,
+          "col": 79,
+          "text": ")",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 80,
+          "text": ")",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 81,
+          "text": ";",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 82,
+          "text": "putch",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 87,
+          "text": "(",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 88,
+          "text": "10",
+          "kind": "INT_CONST",
+          "value": 10
+        },
+        {
+          "line": 1,
+          "col": 90,
+          "text": ")",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 91,
+          "text": ";",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 92,
+          "text": "return",
+          "kind": "RETURN"
+        },
+        {
+          "line": 1,
+          "col": 99,
+          "text": "0",
+          "kind": "INT_CONST",
+          "value": 0
+        },
+        {
+          "line": 1,
+          "col": 100,
+          "text": ";",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 101,
+          "text": "}",
+          "kind": "OP"
+        }
+      ]
+    },
+    {
+      "name": "lex6",
+      "expected": "floatp=3.14;floatq=1e2;floatr=0x1.8p+1;",
+      "actual": "floatp=3.14;floatq=1e2;floatr=0x1.8p+1;",
+      "pass": true,
+      "tokens": [
+        {
+          "line": 1,
+          "col": 1,
+          "text": "float",
+          "kind": "FLOAT"
+        },
+        {
+          "line": 1,
+          "col": 7,
+          "text": "p",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 8,
+          "text": "=",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 9,
+          "text": "3.14",
+          "kind": "FLOAT_CONST",
+          "value": 3.140000104904175
+        },
+        {
+          "line": 1,
+          "col": 13,
+          "text": ";",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 14,
+          "text": "float",
+          "kind": "FLOAT"
+        },
+        {
+          "line": 1,
+          "col": 20,
+          "text": "q",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 21,
+          "text": "=",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 22,
+          "text": "1e2",
+          "kind": "FLOAT_CONST",
+          "value": 100
+        },
+        {
+          "line": 1,
+          "col": 25,
+          "text": ";",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 26,
+          "text": "float",
+          "kind": "FLOAT"
+        },
+        {
+          "line": 1,
+          "col": 32,
+          "text": "r",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 33,
+          "text": "=",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 34,
+          "text": "0x1.8p+1",
+          "kind": "FLOAT_CONST",
+          "value": 3
+        },
+        {
+          "line": 1,
+          "col": 42,
+          "text": ";",
+          "kind": "OP"
+        }
+      ]
+    },
+    {
+      "name": "lex7",
+      "expected": "intx[10];x[0]=1;x[9]=100;",
+      "actual": "intx[10];x[0]=1;x[9]=100;",
+      "pass": true,
+      "tokens": [
+        {
+          "line": 1,
+          "col": 1,
+          "text": "int",
+          "kind": "INT"
+        },
+        {
+          "line": 1,
+          "col": 5,
+          "text": "x",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 6,
+          "text": "[",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 7,
+          "text": "10",
+          "kind": "INT_CONST",
+          "value": 10
+        },
+        {
+          "line": 1,
+          "col": 9,
+          "text": "]",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 10,
+          "text": ";",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 11,
+          "text": "x",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 12,
+          "text": "[",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 13,
+          "text": "0",
+          "kind": "INT_CONST",
+          "value": 0
+        },
+        {
+          "line": 1,
+          "col": 14,
+          "text": "]",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 15,
+          "text": "=",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 16,
+          "text": "1",
+          "kind": "INT_CONST",
+          "value": 1
+        },
+        {
+          "line": 1,
+          "col": 17,
+          "text": ";",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 18,
+          "text": "x",
+          "kind": "IDENT"
+        },
+        {
+          "line": 1,
+          "col": 19,
+          "text": "[",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 20,
+          "text": "9",
+          "kind": "INT_CONST",
+          "value": 9
+        },
+        {
+          "line": 1,
+          "col": 21,
+          "text": "]",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 22,
+          "text": "=",
+          "kind": "OP"
+        },
+        {
+          "line": 1,
+          "col": 23,
+          "text": "100",
+          "kind": "INT_CONST",
+          "value": 100
+        },
+        {
+          "line": 1,
+          "col": 26,
+          "text": ";",
+          "kind": "OP"
+        }
+      ]
+    },
+    {
+      "name": "numbers",
+      "expected": [
+        3.140000104904175,
+        100,
+        3
+      ],
+      "actual": [
+        3.140000104904175,
+        100,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "name": "location",
+      "expected": [
+        3,
+        2
+      ],
+      "actual": [
+        3,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "name": "minimal",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "ast": {
+        "kind": "Program",
+        "line": 1,
+        "col": 1,
+        "items": [
+          {
+            "kind": "Function",
+            "line": 1,
+            "col": 5,
+            "type": "int",
+            "name": "main",
+            "params": [],
+            "body": {
+              "kind": "Block",
+              "line": 1,
+              "col": 11,
+              "items": [
+                {
+                  "kind": "Return",
+                  "line": 1,
+                  "col": 12,
+                  "value": {
+                    "kind": "Number",
+                    "line": 1,
+                    "col": 19,
+                    "type": "int",
+                    "value": 0
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "assign",
+      "expected": 3,
+      "actual": 3,
+      "pass": true,
+      "ast": {
+        "kind": "Program",
+        "line": 1,
+        "col": 1,
+        "items": [
+          {
+            "kind": "Function",
+            "line": 1,
+            "col": 5,
+            "type": "int",
+            "name": "main",
+            "params": [],
+            "body": {
+              "kind": "Block",
+              "line": 1,
+              "col": 11,
+              "items": [
+                {
+                  "kind": "Decl",
+                  "line": 1,
+                  "col": 16,
+                  "name": "a",
+                  "type": "int",
+                  "fixed": false,
+                  "shape": [],
+                  "value": null
+                },
+                {
+                  "kind": "Decl",
+                  "line": 1,
+                  "col": 18,
+                  "name": "b",
+                  "type": "int",
+                  "fixed": false,
+                  "shape": [],
+                  "value": null
+                },
+                {
+                  "kind": "Assign",
+                  "line": 1,
+                  "col": 20,
+                  "target": {
+                    "kind": "Ref",
+                    "line": 1,
+                    "col": 20,
+                    "name": "a",
+                    "indices": []
+                  },
+                  "value": {
+                    "kind": "Number",
+                    "line": 1,
+                    "col": 22,
+                    "type": "int",
+                    "value": 1
+                  }
+                },
+                {
+                  "kind": "Assign",
+                  "line": 1,
+                  "col": 24,
+                  "target": {
+                    "kind": "Ref",
+                    "line": 1,
+                    "col": 24,
+                    "name": "b",
+                    "indices": []
+                  },
+                  "value": {
+                    "kind": "Number",
+                    "line": 1,
+                    "col": 26,
+                    "type": "int",
+                    "value": 2
+                  }
+                },
+                {
+                  "kind": "Return",
+                  "line": 1,
+                  "col": 28,
+                  "value": {
+                    "kind": "Binary",
+                    "line": 1,
+                    "col": 36,
+                    "op": "+",
+                    "left": {
+                      "kind": "Ref",
+                      "line": 1,
+                      "col": 35,
+                      "name": "a",
+                      "indices": []
+                    },
+                    "right": {
+                      "kind": "Ref",
+                      "line": 1,
+                      "col": 37,
+                      "name": "b",
+                      "indices": []
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "else",
+      "expected": 1,
+      "actual": 1,
+      "pass": true,
+      "ast": {
+        "kind": "Program",
+        "line": 1,
+        "col": 1,
+        "items": [
+          {
+            "kind": "Function",
+            "line": 1,
+            "col": 5,
+            "type": "int",
+            "name": "main",
+            "params": [],
+            "body": {
+              "kind": "Block",
+              "line": 1,
+              "col": 11,
+              "items": [
+                {
+                  "kind": "Decl",
+                  "line": 1,
+                  "col": 16,
+                  "name": "x",
+                  "type": "int",
+                  "fixed": false,
+                  "shape": [],
+                  "value": {
+                    "kind": "Number",
+                    "line": 1,
+                    "col": 18,
+                    "type": "int",
+                    "value": 1
+                  }
+                },
+                {
+                  "kind": "Decl",
+                  "line": 1,
+                  "col": 20,
+                  "name": "y",
+                  "type": "int",
+                  "fixed": false,
+                  "shape": [],
+                  "value": null
+                },
+                {
+                  "kind": "If",
+                  "line": 1,
+                  "col": 22,
+                  "test": {
+                    "kind": "Binary",
+                    "line": 1,
+                    "col": 26,
+                    "op": ">",
+                    "left": {
+                      "kind": "Ref",
+                      "line": 1,
+                      "col": 25,
+                      "name": "x",
+                      "indices": []
+                    },
+                    "right": {
+                      "kind": "Number",
+                      "line": 1,
+                      "col": 27,
+                      "type": "int",
+                      "value": 0
+                    }
+                  },
+                  "body": {
+                    "kind": "Assign",
+                    "line": 1,
+                    "col": 29,
+                    "target": {
+                      "kind": "Ref",
+                      "line": 1,
+                      "col": 29,
+                      "name": "y",
+                      "indices": []
+                    },
+                    "value": {
+                      "kind": "Number",
+                      "line": 1,
+                      "col": 31,
+                      "type": "int",
+                      "value": 1
+                    }
+                  },
+                  "alt": {
+                    "kind": "Assign",
+                    "line": 1,
+                    "col": 38,
+                    "target": {
+                      "kind": "Ref",
+                      "line": 1,
+                      "col": 38,
+                      "name": "y",
+                      "indices": []
+                    },
+                    "value": {
+                      "kind": "Number",
+                      "line": 1,
+                      "col": 40,
+                      "type": "int",
+                      "value": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "Return",
+                  "line": 1,
+                  "col": 42,
+                  "value": {
+                    "kind": "Ref",
+                    "line": 1,
+                    "col": 49,
+                    "name": "y",
+                    "indices": []
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "while",
+      "expected": 10,
+      "actual": 10,
+      "pass": true,
+      "ast": {
+        "kind": "Program",
+        "line": 1,
+        "col": 1,
+        "items": [
+          {
+            "kind": "Function",
+            "line": 1,
+            "col": 5,
+            "type": "int",
+            "name": "main",
+            "params": [],
+            "body": {
+              "kind": "Block",
+              "line": 1,
+              "col": 11,
+              "items": [
+                {
+                  "kind": "Decl",
+                  "line": 1,
+                  "col": 16,
+                  "name": "i",
+                  "type": "int",
+                  "fixed": false,
+                  "shape": [],
+                  "value": {
+                    "kind": "Number",
+                    "line": 1,
+                    "col": 18,
+                    "type": "int",
+                    "value": 0
+                  }
+                },
+                {
+                  "kind": "While",
+                  "line": 1,
+                  "col": 20,
+                  "test": {
+                    "kind": "Binary",
+                    "line": 1,
+                    "col": 27,
+                    "op": "<",
+                    "left": {
+                      "kind": "Ref",
+                      "line": 1,
+                      "col": 26,
+                      "name": "i",
+                      "indices": []
+                    },
+                    "right": {
+                      "kind": "Number",
+                      "line": 1,
+                      "col": 28,
+                      "type": "int",
+                      "value": 10
+                    }
+                  },
+                  "body": {
+                    "kind": "Assign",
+                    "line": 1,
+                    "col": 31,
+                    "target": {
+                      "kind": "Ref",
+                      "line": 1,
+                      "col": 31,
+                      "name": "i",
+                      "indices": []
+                    },
+                    "value": {
+                      "kind": "Binary",
+                      "line": 1,
+                      "col": 34,
+                      "op": "+",
+                      "left": {
+                        "kind": "Ref",
+                        "line": 1,
+                        "col": 33,
+                        "name": "i",
+                        "indices": []
+                      },
+                      "right": {
+                        "kind": "Number",
+                        "line": 1,
+                        "col": 35,
+                        "type": "int",
+                        "value": 1
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "Return",
+                  "line": 1,
+                  "col": 37,
+                  "value": {
+                    "kind": "Ref",
+                    "line": 1,
+                    "col": 44,
+                    "name": "i",
+                    "indices": []
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "nested",
+      "expected": 2,
+      "actual": 2,
+      "pass": true,
+      "ast": {
+        "kind": "Program",
+        "line": 1,
+        "col": 1,
+        "items": [
+          {
+            "kind": "Function",
+            "line": 1,
+            "col": 5,
+            "type": "int",
+            "name": "main",
+            "params": [],
+            "body": {
+              "kind": "Block",
+              "line": 1,
+              "col": 11,
+              "items": [
+                {
+                  "kind": "If",
+                  "line": 1,
+                  "col": 12,
+                  "test": {
+                    "kind": "Number",
+                    "line": 1,
+                    "col": 15,
+                    "type": "int",
+                    "value": 1
+                  },
+                  "body": {
+                    "kind": "If",
+                    "line": 1,
+                    "col": 17,
+                    "test": {
+                      "kind": "Number",
+                      "line": 1,
+                      "col": 20,
+                      "type": "int",
+                      "value": 0
+                    },
+                    "body": {
+                      "kind": "Return",
+                      "line": 1,
+                      "col": 22,
+                      "value": {
+                        "kind": "Number",
+                        "line": 1,
+                        "col": 29,
+                        "type": "int",
+                        "value": 1
+                      }
+                    },
+                    "alt": {
+                      "kind": "Return",
+                      "line": 1,
+                      "col": 36,
+                      "value": {
+                        "kind": "Number",
+                        "line": 1,
+                        "col": 43,
+                        "type": "int",
+                        "value": 2
+                      }
+                    }
+                  },
+                  "alt": null
+                },
+                {
+                  "kind": "Return",
+                  "line": 1,
+                  "col": 45,
+                  "value": {
+                    "kind": "Number",
+                    "line": 1,
+                    "col": 52,
+                    "type": "int",
+                    "value": 3
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "priority",
+      "expected": 10,
+      "actual": 10,
+      "pass": true,
+      "ast": {
+        "kind": "Program",
+        "line": 1,
+        "col": 1,
+        "items": [
+          {
+            "kind": "Function",
+            "line": 1,
+            "col": 5,
+            "type": "int",
+            "name": "main",
+            "params": [],
+            "body": {
+              "kind": "Block",
+              "line": 1,
+              "col": 11,
+              "items": [
+                {
+                  "kind": "Return",
+                  "line": 1,
+                  "col": 12,
+                  "value": {
+                    "kind": "Binary",
+                    "line": 1,
+                    "col": 24,
+                    "op": "+",
+                    "left": {
+                      "kind": "Binary",
+                      "line": 1,
+                      "col": 22,
+                      "op": "-",
+                      "left": {
+                        "kind": "Binary",
+                        "line": 1,
+                        "col": 20,
+                        "op": "-",
+                        "left": {
+                          "kind": "Number",
+                          "line": 1,
+                          "col": 19,
+                          "type": "int",
+                          "value": 8
+                        },
+                        "right": {
+                          "kind": "Number",
+                          "line": 1,
+                          "col": 21,
+                          "type": "int",
+                          "value": 3
+                        }
+                      },
+                      "right": {
+                        "kind": "Number",
+                        "line": 1,
+                        "col": 23,
+                        "type": "int",
+                        "value": 1
+                      }
+                    },
+                    "right": {
+                      "kind": "Binary",
+                      "line": 1,
+                      "col": 26,
+                      "op": "*",
+                      "left": {
+                        "kind": "Number",
+                        "line": 1,
+                        "col": 25,
+                        "type": "int",
+                        "value": 2
+                      },
+                      "right": {
+                        "kind": "Number",
+                        "line": 1,
+                        "col": 27,
+                        "type": "int",
+                        "value": 3
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "array",
+      "expected": 2,
+      "actual": 2,
+      "pass": true,
+      "ast": {
+        "kind": "Program",
+        "line": 1,
+        "col": 1,
+        "items": [
+          {
+            "kind": "Function",
+            "line": 1,
+            "col": 5,
+            "type": "int",
+            "name": "main",
+            "params": [],
+            "body": {
+              "kind": "Block",
+              "line": 1,
+              "col": 11,
+              "items": [
+                {
+                  "kind": "Decl",
+                  "line": 1,
+                  "col": 18,
+                  "name": "a",
+                  "type": "float",
+                  "fixed": false,
+                  "shape": [
+                    {
+                      "kind": "Number",
+                      "line": 1,
+                      "col": 20,
+                      "type": "int",
+                      "value": 2
+                    },
+                    {
+                      "kind": "Number",
+                      "line": 1,
+                      "col": 23,
+                      "type": "int",
+                      "value": 3
+                    }
+                  ],
+                  "value": {
+                    "kind": "List",
+                    "line": 1,
+                    "col": 26,
+                    "items": [
+                      {
+                        "kind": "List",
+                        "line": 1,
+                        "col": 27,
+                        "items": [
+                          {
+                            "kind": "Number",
+                            "line": 1,
+                            "col": 28,
+                            "type": "float",
+                            "value": 1.5
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "List",
+                        "line": 1,
+                        "col": 33,
+                        "items": [
+                          {
+                            "kind": "Number",
+                            "line": 1,
+                            "col": 34,
+                            "type": "float",
+                            "value": 2.5
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "kind": "Return",
+                  "line": 1,
+                  "col": 40,
+                  "value": {
+                    "kind": "Ref",
+                    "line": 1,
+                    "col": 47,
+                    "name": "a",
+                    "indices": [
+                      {
+                        "kind": "Number",
+                        "line": 1,
+                        "col": 49,
+                        "type": "int",
+                        "value": 1
+                      },
+                      {
+                        "kind": "Number",
+                        "line": 1,
+                        "col": 52,
+                        "type": "int",
+                        "value": 0
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "gcc/factorial",
+      "expected": [
+        "120\n",
+        0
+      ],
+      "actual": [
+        "120\n",
+        0
+      ],
+      "pass": true,
+      "raw": "120\n",
+      "exact": true
+    },
+    {
+      "name": "gcc/sum_array",
+      "expected": [
+        "15\n",
+        0
+      ],
+      "actual": [
+        "15\n",
+        0
+      ],
+      "pass": true,
+      "raw": "15\n",
+      "exact": true
+    },
+    {
+      "name": "gcc/max_min",
+      "expected": [
+        "5 1\n",
+        0
+      ],
+      "actual": [
+        "5 1\n",
+        0
+      ],
+      "pass": true,
+      "raw": "5 1\n",
+      "exact": true
+    },
+    {
+      "name": "gcc/getint_demo",
+      "expected": [
+        "720\n",
+        0
+      ],
+      "actual": [
+        "720\n",
+        0
+      ],
+      "pass": true,
+      "raw": "720\n",
+      "exact": true
+    },
+    {
+      "name": "gcc/float_array",
+      "expected": [
+        "0x1.cp+2\n",
+        0
+      ],
+      "actual": [
+        "0x1.cp+2\n",
+        0
+      ],
+      "pass": true,
+      "raw": "0x1.c000000000000p+2\n",
+      "exact": false
+    },
+    {
+      "name": "gcc/short_circuit",
+      "expected": [
+        "0\n",
+        0
+      ],
+      "actual": [
+        "0\n",
+        0
+      ],
+      "pass": true,
+      "raw": "0\n",
+      "exact": true
+    },
+    {
+      "name": "gcc/global_zero",
+      "expected": [
+        "1\n",
+        0
+      ],
+      "actual": [
+        "1\n",
+        0
+      ],
+      "pass": true,
+      "raw": "1\n",
+      "exact": true
+    },
+    {
+      "name": "gcc/conversion",
+      "expected": [
+        "0x1.4p+2 1\n",
+        0
+      ],
+      "actual": [
+        "0x1.4p+2 1\n",
+        0
+      ],
+      "pass": true,
+      "raw": "0x1.4000000000000p+2 1\n",
+      "exact": false
+    },
+    {
+      "name": "gcc/io_numbers",
+      "expected": [
+        "3: 0x1.9p+6 0x1.8p+1 -0x1.4p+1\n",
+        0
+      ],
+      "actual": [
+        "3: 0x1.9p+6 0x1.8p+1 -0x1.4p+1\n",
+        0
+      ],
+      "pass": true,
+      "raw": "3: 0x1.9000000000000p+6 0x1.8000000000000p+1 -0x1.4000000000000p+1\n",
+      "exact": false
+    },
+    {
+      "name": "gcc/const_break",
+      "expected": [
+        "8\n",
+        0
+      ],
+      "actual": [
+        "8\n",
+        0
+      ],
+      "pass": true,
+      "raw": "8\n",
+      "exact": true
+    },
+    {
+      "name": "gcc/arithmetic",
+      "expected": [
+        "19",
+        0
+      ],
+      "actual": [
+        "19",
+        0
+      ],
+      "pass": true,
+      "raw": "19",
+      "exact": true
+    },
+    {
+      "name": "gcc/branch",
+      "expected": [
+        "8",
+        0
+      ],
+      "actual": [
+        "8",
+        0
+      ],
+      "pass": true,
+      "raw": "8",
+      "exact": true
+    },
+    {
+      "name": "gcc/odd_sum",
+      "expected": [
+        "9",
+        0
+      ],
+      "actual": [
+        "9",
+        0
+      ],
+      "pass": true,
+      "raw": "9",
+      "exact": true
+    },
+    {
+      "name": "gcc/fib",
+      "expected": [
+        "13\n",
+        0
+      ],
+      "actual": [
+        "13\n",
+        0
+      ],
+      "pass": true,
+      "raw": "13\n",
+      "exact": true
+    },
+    {
+      "name": "gcc/matrix",
+      "expected": [
+        "5",
+        0
+      ],
+      "actual": [
+        "5",
+        0
+      ],
+      "pass": true,
+      "raw": "5",
+      "exact": true
+    },
+    {
+      "name": "gcc/scope",
+      "expected": [
+        "31",
+        0
+      ],
+      "actual": [
+        "31",
+        0
+      ],
+      "pass": true,
+      "raw": "31",
+      "exact": true
+    },
+    {
+      "name": "gcc/array_io",
+      "expected": [
+        "3: 5 8 9\n",
+        0
+      ],
+      "actual": [
+        "3: 5 8 9\n",
+        0
+      ],
+      "pass": true,
+      "raw": "3: 5 8 9\n",
+      "exact": true
+    },
+    {
+      "name": "gcc/rv_0",
+      "expected": [
+        "12\n",
+        0
+      ],
+      "actual": [
+        "12\n",
+        0
+      ],
+      "pass": true,
+      "raw": "12\n",
+      "exact": true
+    },
+    {
+      "name": "gcc/rv_5",
+      "expected": [
+        "17\n",
+        0
+      ],
+      "actual": [
+        "17\n",
+        0
+      ],
+      "pass": true,
+      "raw": "17\n",
+      "exact": true
+    },
+    {
+      "name": "gcc/rv_-5",
+      "expected": [
+        "7\n",
+        0
+      ],
+      "actual": [
+        "7\n",
+        0
+      ],
+      "pass": true,
+      "raw": "7\n",
+      "exact": true
+    },
+    {
+      "name": "gcc/rv_100",
+      "expected": [
+        "112\n",
+        0
+      ],
+      "actual": [
+        "112\n",
+        0
+      ],
+      "pass": true,
+      "raw": "112\n",
+      "exact": true
+    }
+  ]
+}

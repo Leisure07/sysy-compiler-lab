@@ -1,0 +1,8 @@
+const fs=require("node:fs")
+const read=file=>fs.readFileSync(file,"utf8")
+const html=read("index.html")
+ .replace('<link rel="stylesheet" href="style.css">',()=>"<style>"+read("style.css")+"</style>")
+ .replace(/<script src="([^"]+)"><\/script>/g,(_,file)=>"<script>\n"+read(file).replace(/<\/script/gi,"<\\/script")+"\n</script>")
+ .replace('<a href="README.md">实验说明</a>',"项目目录中的 README.md")
+fs.writeFileSync("SysY实验室.html",html)
+console.log("已生成 SysY实验室.html")

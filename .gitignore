@@ -1,0 +1,17 @@
+# Course handouts and local build products
+*.pdf
+*.docx
+*.png
+.DS_Store
+**/build/
+*.exe
+node_modules/
+.env*
+/项目4-综合实验-v2.5/*
+!/项目4-综合实验-v2.5/学生配套/
+/项目4-综合实验-v2.5/学生配套/*
+!/项目4-综合实验-v2.5/学生配套/cases.json
+!/项目4-综合实验-v2.5/学生配套/sylib-mini.c
+!/项目4-综合实验-v2.5/学生配套/sylib.h
+!/项目4-综合实验-v2.5/学生配套/testbench/
+!/项目4-综合实验-v2.5/学生配套/共同分析45/

@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SysY · 编译实验室</title>
+<style>*{box-sizing:border-box}
+:root{--green:#06796b;--border:#dfe5eb;--soft:#66758b;--mono:15px/25px Consolas,"Courier New",monospace}
+body{margin:0;background:#f3f6f8;color:#18273c;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{width:min(94%,1480px);margin:auto}
+header{background:white;border-bottom:1px solid var(--border)}
+.bar,.brand,nav,.toolbar,.file,#tabs,.status,#meta{display:flex;align-items:center}
+.bar{height:72px;gap:6%}
+.brand{font-size:22px;font-weight:750;gap:10px;letter-spacing:-.6px}
+.brand span{font-size:18px}
+nav,#tabs{gap:24px;height:100%}
+button,select{font:inherit;background:white;border:1px solid #d5dfe5;color:#384960;border-radius:8px;cursor:pointer;padding:9px 16px;font-weight:500}
+button:hover,select:hover{color:var(--green);border-color:var(--green)}
+nav button,#tabs button{padding:0 4px;height:100%;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--soft);font-weight:600}
+.active{color:var(--green)!important;border-color:var(--green)!important}
+.version,#badge,i{font:600 12px Consolas,monospace;padding:5px 10px;background:#dff5ef;color:var(--green);border-radius:6px;margin-left:auto}
+.toolbar{gap:12px;margin:22px 0}
+.toolbar label,h2{margin-right:auto;font-weight:600}
+select{width:clamp(220px,24vw,380px)}
+.primary{background:var(--green);color:white;border-color:var(--green);display:flex;align-items:center;gap:10px}
+.primary:hover{background:#065f55;color:white}
+kbd{color:#cfefe8;font:12px Consolas;border-left:1px solid #ffffff54;padding-left:10px}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+article{background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 3px 8px #243b5305;min-width:0}
+.panels article{height:clamp(365px,calc(100vh - 416px),860px);display:flex;flex-direction:column}
+#stages{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
+#stages button{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;padding:11px 4px}
+#stages b{font:700 16px Consolas,monospace;color:var(--green)}
+#stages .active{background:#087e70;color:white!important}
+#stages .active b{color:#bff9e9}
+.lesson{display:flex;align-items:center;gap:10px;color:#475973;margin-top:9px;font-size:13px}
+.lesson span{flex:1}
+.lesson button{padding:4px 10px;background:transparent}
+button:disabled{opacity:.45;cursor:default}
+.lesson+.toolbar{margin:10px 0 14px}
+.overview h3{margin:0 0 8px}
+.overview p{margin:8px 0 14px;line-height:1.7}
+.overview pre{background:#eff7f6;padding:10px 14px;border-radius:7px}
+.overview table{margin:6px 0 14px}
+@media(max-width:950px){
+ #stages button{flex-direction:column;gap:2px;font-size:12px}
+ .lesson{flex-wrap:wrap}.lesson span{flex-basis:100%}
+ #tabs button{font-size:12px;padding:0 1px}
+}
+.editor{background:#172335;border-color:#172335;color:#f1f5ff}
+.file,#tabs{height:54px;flex-shrink:0;padding:0 21px;border-bottom:1px solid var(--border)}
+.file{border-color:#334158;background:#1d2c41;justify-content:space-between;font-family:Consolas,monospace}
+small{font-size:12px;color:var(--soft);font-weight:400}
+.editor small{color:#9eb1cd}
+i{background:#164b50;color:#64ebca;margin-right:6px;padding:4px 6px}
+.code{display:flex;flex:1;min-height:0;margin:16px 0}
+pre,textarea{margin:0;font:var(--mono);tab-size:4}
+#lines{text-align:right;color:#7387a4;min-width:54px;padding-right:17px;overflow:hidden;user-select:none}
+.stack{position:relative;flex:1;min-width:0}
+.stack>*{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;white-space:pre;padding:0 10px 0 0;border:0}
+textarea{resize:none;background:transparent;color:inherit;outline:none}
+#src{overflow:auto;color:transparent;caret-color:white;-webkit-text-fill-color:transparent}
+#src::selection{background:#699ada55}
+.kw{color:#cda5ff}.num{color:#ffbf81}.fn{color:#65dfce}.comment{color:#8398b4}
+.stdin{border-top:1px solid #35455c;padding:12px 20px 16px;background:#1d2c41}
+.stdin small{margin-left:6px}
+#input{display:block;background:#142031;border:1px solid #384861;border-radius:7px;width:100%;height:43px;padding:8px 12px;margin-top:8px}
+#input:focus{border-color:#5bcaba}
+#tabs{justify-content:space-around;gap:6px}
+#meta,#summary{background:#f7f9fb;padding:11px 21px;color:var(--soft);font-size:13px;border-bottom:1px solid var(--border)}
+#meta{justify-content:space-between}
+#view,.scroll{overflow:auto}
+#view{flex:1;padding:15px 21px}
+#view pre{color:#314158;font-size:14px}
+#view b,summary strong{color:var(--green)}
+#view em{font-style:normal;color:#895bb5}
+.console{margin:18px 0}
+.status{gap:14px;padding:13px 22px;border-bottom:1px solid var(--border)}
+#badge{margin:0;font:600 12px "Microsoft YaHei"}
+#badge.bad{background:#ffebe8;color:#c23c32}
+#stats{margin-left:auto;font:13px Consolas,"Microsoft YaHei"}
+#output{padding:15px 22px;font-size:18px;max-height:200px;overflow:auto;min-height:62px}
+table{width:100%;text-align:left;border-collapse:collapse;white-space:nowrap}
+th,td{border-bottom:1px solid #edf0f4;padding:9px 12px}
+th{color:var(--soft)}
+td button{border:0;padding:0;color:var(--green)}
+details{margin-left:16px;border-left:1px solid var(--border);padding-left:10px;font:14px/27px Consolas,monospace}
+summary{cursor:pointer}
+.guide{padding:12px 32px 26px;line-height:1.9}
+h3,a{color:var(--green)}
+@media(max-width:850px){
+.bar,.toolbar,.status{flex-wrap:wrap;gap:10px;height:auto;padding:10px 0}
+nav{height:40px;gap:12px}.version,kbd{display:none}
+.panels{grid-template-columns:1fr}.toolbar label{width:100%}
+.toolbar button{padding:8px 10px}.status{padding:12px}
+#tabs{padding:0 6px}#stats{width:100%}
+}
+</style>
+<header><div class="wrap bar">
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#087e70"/><path d="M13 11l-7 7 7 7m10-14 7 7-7 7M20 8l-4 20" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>SysY <span>编译实验室</span></div>
+<nav><button class="active">编译工作台</button><button>测试中心</button><button>实验指南</button></nav>
+<div class="version">SysY 2022</div></div></header>
+<main class="wrap">
+<section>
+<div id="stages" role="group" aria-label="实验分组">
+<button><b>4.1</b>规范与接口</button>
+<button><b>4.2</b>词法分析</button>
+<button><b>4.3</b>语法分析</button>
+<button><b>4.4</b>语义与中间代码</button>
+<button><b>4.5</b>目标代码与优化</button>
+</div>
+<div class="lesson"><span id="hint"></span><button id="prev">← 上一组</button><button id="next">下一组 →</button></div>
+<div class="toolbar"><label>示例程序　<select id="examples"></select></label>
+<button id="reset" title="恢复当前示例">↺　重置</button>
+<button id="save">↓　导出结果</button>
+<button class="primary" id="run"><svg width="14" height="14" viewBox="0 0 14 14"><path fill="currentColor" d="M2 1L13 7 2 13Z"/></svg> 编译运行 <kbd>Ctrl ↵</kbd></button></div>
+<div class="panels">
+<article class="editor"><div class="file"><b><i>Sy</i> <span id="filename"></span></b><small id="position"></small></div>
+<div class="code"><pre id="lines"></pre><div class="stack"><pre id="highlight"></pre><textarea spellcheck="false" wrap="off" aria-label="SysY 源码" id="src"></textarea></div></div>
+<div class="stdin"><label for="input">标准输入 <small>STDIN</small></label><textarea id="input" spellcheck="false" placeholder="无需输入时留空"></textarea></div></article>
+<article class="detail"><div id="tabs"><button>词法分析</button><button>语法树</button><button>符号表</button><button>中间代码</button><button id="focusTab">接口概览</button></div>
+<div id="meta"></div><div id="view"></div></article>
+</div>
+<article class="console"><div class="status"><strong>运行结果</strong><span id="badge"></span><small id="stats"></small></div><pre id="output"></pre></article>
+</section>
+<section hidden><div class="toolbar"><h2>测试中心</h2><button class="primary" id="batch">▷　全部测试</button></div>
+<article><div id="summary">运行测试可比较标准输出、退出值和诊断类别。</div><div class="scroll"><table id="results"></table></div></article></section>
+<section hidden><h2>实验指南</h2><article class="guide">
+<h3>4.1　规范与接口</h3><p>选择「递归 · 斐波那契」，输入 7，点击编译运行。程序依次生成 Token、AST、符号表和带类型的三地址码，再由解释器执行。导出结果可保存当前源程序与各阶段产物。</p>
+<h3>4.2　词法分析</h3><p>在「算术与进制」中查看 010 和 0x3 的值与行列号。把 010 改成 09，观察 A 类错误。</p>
+<h3>4.3　语法分析</h3><p>选择「算术与进制」，展开语法树，观察乘法如何成为加法的子节点。删去分号再编译，检查 B 类错误的位置。</p>
+<h3>4.4　语义检查与中间代码</h3><p>用「块作用域」查看两个 x 的存储编号。用「二维数组」检查 addr 的步长和 f2i 指令。用「短路求值」将 0 &amp;&amp; tick() 改成 1 &amp;&amp; tick()，比较调用次数和输出。到测试中心运行全部正反例，点击名称可载入源码。</p>
+<h3>4.5　目标代码与优化分析</h3><p>选择「目标分析 · 5」。原式 (5 + 0) + 3 × 4 得到 17。教材中的 RV64 版本经代数化简与常量折叠后可用 addiw a0, a0, 12 和 ret 完成。页面执行本项目的中间代码，汇编采用人工跟踪。完整记录见 项目目录中的 README.md。</p></article></section>
+</main>
+<script>
+"use strict";
+const SysY = (() => {
+function fail(n,code,msg){
+  throw Object.assign(new Error("Error type "+code+" at Line "+n.line+":"+n.col+" · "+msg),{code,line:n.line,col:n.col})
+}
+function number(s){
+  if(!/^0x/i.test(s)) return +s
+  let [m,e]=s.slice(2).split(/p/i), [a,b=""]=m.split(".")
+  return parseInt(a+b,16)*2**((+e||0)-4*b.length)
+}
+function lex(source){
+  const re=/\s+|\/\/[^\n]*|\/\*[\s\S]*?\*\/|\/\*|[a-zA-Z_]\w*|0x(?:[\da-f]+\.?[\da-f]*|\.[\da-f]+)p[+-]?\d+|(?:\d+\.\d*|\.\d+)(?:e[+-]?\d+)?|\d+e[+-]?\d+|0x[\da-f]+|0[0-7]*|[1-9]\d*|<=|>=|==|!=|&&|\|\||[+\-*/%=!<>(){}\[\],;]/iy
+  let i=0,line=1,col=1,out=[]
+  while(i<source.length){
+    re.lastIndex=i
+    const s=re.exec(source)?.[0], t={line,col,text:s}
+    if(!s || s==="/*") fail(t,"A",s?"块注释未闭合":"非法字符 "+source[i])
+    i+=s.length
+    const parts=s.split("\n")
+    line+=parts.length-1
+    col=parts.length>1?parts.at(-1).length+1:col+s.length
+    if(/^\s|^\/[/*]/.test(s)) continue
+    if(/^[\d.]/.test(s)){
+      if(/[\w.]/.test(source[i]||"")) fail(t,"A","非法数值")
+      const float=/^0x/i.test(s)?/p/i.test(s):/[.e]/i.test(s)
+      t.kind=float?"FLOAT_CONST":"INT_CONST"
+      t.value=float?Math.fround(number(s)):/^0\d/.test(s)?parseInt(s,8):Number(s)
+      if(!Number.isFinite(t.value)||(!float&&t.value>4294967295)) fail(t,"A","数值越界")
+      if(!float)t.value|=0
+    } else t.kind=/^(int|float|void|const|if|else|while|return|continue|break)$/.test(s)?s.toUpperCase():/^\w/.test(s)?"IDENT":"OP"
+    out.push(t)
+  }
+  return [...out,{kind:"EOF",text:"<EOF>",line,col}]
+}
+function parse(tokens){
+  let i=0
+  const peek=()=>tokens[i],is=x=>peek().text===x,take=x=>is(x)&&tokens[i++]
+  const need=x=>take(x)||fail(peek(),"B","需要 "+x+"，读到 "+peek().text)
+  const id=()=>peek().kind==="IDENT"?tokens[i++]:fail(peek(),"B","需要标识符")
+  const base=()=> (take("int")||need("float")).text
+  const node=(kind,t,props={})=>({kind,line:t.line,col:t.col,...props})
+  function list(item,end){
+    let items=[]
+    if(!take(end)){
+      do {items.push(item())} while(take(","))
+      need(end)
+    }
+    return items
+  }
+  const levels=["||","&&","== !=","< <= > >=","+ -","* / %"].map(x=>x.split(" "))
+  function expr(min=4){
+    let t=peek(),a
+    if(take("(")){a=expr();need(")");a.grouped=true}
+    else if(take("+")||take("-")||take("!"))a=node("Unary",t,{op:t.text,arg:expr(6)})
+    else if(t.value!==undefined){i++;a=node("Number",t,{type:t.kind==="INT_CONST"?"int":"float",value:t.value})}
+    else {
+      let name=id().text
+      if(take("("))a=node("Call",t,{name,args:list(()=>expr(),")")})
+      else a=node("Ref",t,{name,indices:dims()})
+    }
+    for(;;){
+      let op=peek(),p=levels.findIndex(l=>l.includes(op.text))
+      if(p<min)return a
+      i++;a=node("Binary",op,{op:op.text,left:a,right:expr(p+1)})
+    }
+  }
+  function dims(){
+    let d=[]
+    while(take("[")){d.push(expr());need("]")}
+    return d
+  }
+  function init(){
+    const t=take("{")
+    return t?node("List",t,{items:list(init,"}")}):expr()
+  }
+  function param(){
+    let type=base(),t=id(),shape=[]
+    if(take("[")){need("]");shape=[null,...dims()]}
+    return node("Param",t,{name:t.text,type,shape})
+  }
+  function decl(top){
+    let fixed=!!take("const"),type=top&&!fixed&&take("void")?"void":base(),t=id()
+    if(top&&!fixed&&take("("))return [node("Function",t,{type,name:t.text,params:list(param,")"),body:block()})]
+    if(type==="void")fail(t,"B","变量不能为 void")
+    let defs=[]
+    for(;;){
+      let shape=dims(),value=(fixed?need("="):take("="))?init():null
+      defs.push(node("Decl",t,{name:t.text,type,fixed,shape,value}))
+      if(!take(","))break
+      t=id()
+    }
+    need(";");return defs
+  }
+  function block(){
+    let t=need("{"),items=[]
+    while(!take("}")){
+      if(is("const")||is("int")||is("float"))items.push(...decl(false))
+      else items.push(stmt())
+    }
+    return node("Block",t,{items})
+  }
+  function stmt(){
+    let t=peek(),s
+    if(is("{"))return block()
+    if(take("if")||take("while")){
+      need("(");let test=expr(0);need(")")
+      let body=stmt()
+      return t.text==="while"?node("While",t,{test,body}):node("If",t,{test,body,alt:take("else")?stmt():null})
+    }
+    if(take("return"))s=node("Return",t,{value:is(";")?null:expr()})
+    else if(take("break")||take("continue"))s=node(t.text,t)
+    else {
+      let arg=is(";")?null:expr()
+      s=take("=")?node("Assign",t,{target:arg,value:expr()}):node("Expr",t,{arg})
+    }
+    need(";");return s
+  }
+  let items=[]
+  while(peek().kind!=="EOF")items.push(...decl(true))
+  if(!items.length)fail(peek(),"B","空编译单元")
+  return node("Program",tokens[0],{items})
+}
+
+const size=d=>d.reduce((a,b)=>a*b,1)
+const cast=(x,t)=>t==="int"?x|0:Math.fround(x)
+function calc(op,x,y,type){
+  switch(op){
+    case "+":return x+y
+    case "-":return x-y
+    case "*":return type==="int"?Math.imul(x,y):x*y
+    case "/":if(!y&&type==="int")throw Error("整数除零");return x/y
+    case "%":if(!y)throw Error("整数取模除零");return x%y
+    case "<":return +(x<y)
+    case ">":return +(x>y)
+    case "<=":return +(x<=y)
+    case ">=":return +(x>=y)
+    case "==":return +(x===y)
+    case "!=":return +(x!==y)
+    case "!":return +!x
+    case "neg":return -x
+    case "i2f":case "f2i":return x
+    default:throw Error("未知运算 "+op)
+  }
+}
+const library={
+  getint:["int"],getch:["int"],getfloat:["float"],getarray:["int","int[]"],getfarray:["int","float[]"],
+  putint:["void","int"],putch:["void","int"],putfloat:["void","float"],putarray:["void","int","int[]"],putfarray:["void","int","float[]"]
+}
+function generate(ast){
+  const scopes=[new Map()],symbols=[],globals=[],functions=new Map(),loops=[]
+  let code=globals,ret,serial=0
+  const uid=p=>p+(++serial)
+  const bind=(n,s)=>{
+    if(scopes.at(-1).has(n.name))fail(n,s.params?4:2,"重复定义 "+n.name)
+    scopes.at(-1).set(n.name,s)
+    symbols.push({name:n.name,level:scopes.length-1,line:n.line,...s})
+  }
+  for(const [name,[type,...args]] of Object.entries(library)){
+    scopes[0].set(name,{type,params:args.map(a=>({type:a.split("[")[0],dims:a.includes("[")?[null]:[]}))})
+  }
+  const lookup=n=>scopes.findLast(m=>m.has(n.name))?.get(n.name)
+  const emit=(op,...args)=>code.push({op,args})
+  function temp(type,op,...args){
+    let v=uid("%")
+    code.push({v,type,op,args})
+    return v
+  }
+  function scalar(n,x,err=11){
+    if(x.type==="void"||x.dims?.length)fail(n,err,"需要数值标量")
+    return x
+  }
+  function convert(n,x,type,err=12){
+    scalar(n,x,err)
+    if(x.type===type)return x.v
+    return typeof x.v==="number"?cast(x.v,type):temp(type,type==="int"?"f2i":"i2f",x.v)
+  }
+  function ref(n,constant=false){
+    const s=lookup(n)
+    if(!s)fail(n,1,"变量未声明 "+n.name)
+    if(s.params)fail(n,6,"函数名不能作为变量 "+n.name)
+    if(n.indices.length>s.dims.length)fail(n,8,"下标数量超过维数")
+    if(constant&&!s.values)fail(n,13,"需要已定义的常量")
+    let v=s.id,offset=0
+    n.indices.forEach((arg,i)=>{
+      const x=scalar(arg,expr(arg,constant),7)
+      if(x.type!=="int")fail(arg,7,"下标必须为整数")
+      const stride=size(s.dims.slice(i+1))
+      if(constant){
+        if(x.v<0||x.v>=s.dims[i])fail(arg,13,"常量下标越界")
+        offset+=x.v*stride
+      }else v=temp(s.type+"*","addr",v,x.v,stride,s.dims[i])
+    })
+    return {v:constant?(s.values.get(offset)??0):v,type:s.type,dims:s.dims.slice(n.indices.length),fixed:s.fixed}
+  }
+  function expr(n,c=false){
+    switch(n.kind){
+      case "Number":return {type:n.type,v:n.value}
+      case "Ref":{
+        let r=ref(n,c)
+        if(!c&&!r.dims.length)r.v=temp(r.type,"load",r.v)
+        return r
+      }
+      case "Call":{
+        const f=lookup(n)
+        if(!f)fail(n,3,"函数未定义 "+n.name)
+        if(!f.params)fail(n,5,"变量不可调用 "+n.name)
+        if(c)fail(n,13,"常量表达式不能调用函数")
+        if(f.params.length!==n.args.length)fail(n,9,"实参数量错误 "+n.name)
+        const args=n.args.map((a,i)=>{
+          let x=expr(a),p=f.params[i]
+          if(!p.dims.length)return convert(a,x,p.type,9)
+          if(x.type!==p.type||x.dims?.length!==p.dims.length||p.dims.some((d,j)=>j&&d!==x.dims[j]))fail(a,9,"数组形参类型或维度不匹配")
+          if(x.fixed&&["getarray","getfarray"].includes(n.name))fail(a,13,"不能写入常量数组")
+          return x.v
+        })
+        if(f.type==="void"){emit("call",n.name,...args);return {type:"void"}}
+        return {type:f.type,v:temp(f.type,"call",n.name,...args)}
+      }
+      case "Unary":{
+        let x=scalar(n,expr(n.arg,c))
+        if(n.op==="+")return x
+        let type=n.op==="!"?"int":x.type,op=n.op==="-"?"neg":"!"
+        return {type,v:c?cast(calc(op,x.v),type):temp(type,op,x.v)}
+      }
+      case "Binary":{
+        let a=scalar(n,expr(n.left,c)),b=scalar(n,expr(n.right,c))
+        let common=a.type==="float"||b.type==="float"?"float":"int"
+        if(n.op==="%"&&common==="float")fail(n,11,"取模仅支持整数")
+        let x=convert(n,a,common),y=convert(n,b,common)
+        let type=/[<>=!]/.test(n.op)?"int":common
+        if(c&&!y&&["/","%"].includes(n.op))fail(n,13,"常量表达式除零")
+        return {type,v:c?cast(calc(n.op,x,y,type),type):temp(type,n.op,x,y)}
+      }
+    }
+  }
+  function shape(n){
+    const d=n.shape.map(a=>{
+      if(!a)return null
+      let x=scalar(a,expr(a,true),13)
+      if(x.type!=="int"||x.v<=0)fail(a,13,"维度须为正整数常量")
+      return x.v
+    })
+    if(size(d.filter(Boolean))>536870911)fail(n,13,"数组过大")
+    return d
+  }
+  function declare(n){
+    const global=scopes.length===1,dims=shape(n),id=uid(global?"@":"$")+"_"+n.name
+    let s={type:n.type,dims,id,fixed:n.fixed},values=new Map()
+    bind(n,s)
+    emit("alloc",id,n.type,size(dims),global||!!n.value?"zero":"undef")
+    function init(a,depth,start){
+      if(a.kind!=="List"){
+        let v=convert(a,expr(a,global||n.fixed),n.type)
+        values.set(start,v)
+        emit("store",v,id,start)
+        return
+      }
+      let pos=start,end=start+size(dims.slice(depth))
+      for(const child of a.items){
+        if(pos>=end)fail(child,13,"初始化元素过多")
+        if(child.kind==="List"){
+          let next=depth+1
+          while(next<dims.length&&(pos-start)%size(dims.slice(next)))next++
+          init(child,next,pos)
+          pos+=size(dims.slice(next))
+        }else{init(child,dims.length,pos);pos++}
+      }
+    }
+    if(n.value){
+      if(dims.length&&n.value.kind!=="List")fail(n,12,"数组需要列表初始化")
+      init(n.value,0,0)
+    }
+    if(n.fixed)s.values=values
+  }
+
+  function cond(n,yes,no){
+    if(n.op==="&&"||n.op==="||"){
+      const mid=uid("L"),and=n.op==="&&"
+      cond(n.left,and?mid:yes,and?no:mid)
+      emit("label",mid);cond(n.right,yes,no)
+    }else emit("br",scalar(n,expr(n)).v,yes,no)
+  }
+  function statement(n){
+    switch(n.kind){
+      case "Block":scopes.push(new Map());n.items.forEach(statement);scopes.pop();break
+      case "Decl":declare(n);break
+      case "Expr":if(n.arg)expr(n.arg);break
+      case "Assign":{
+        if(n.target?.kind!=="Ref"||n.target.grouped)fail(n,12,"非法赋值目标")
+        let x=ref(n.target)
+        if(x.fixed)fail(n,13,"不能修改常量")
+        if(x.dims.length)fail(n,12,"不能对数组整体赋值")
+        emit("store",convert(n,expr(n.value),x.type),x.v,0);break
+      }
+      case "Return":
+        if((ret==="void")!==!n.value)fail(n,10,"返回值与函数声明不匹配")
+        emit("ret",...(n.value?[convert(n,expr(n.value),ret,10)]:[]));break
+      case "If":{
+        let yes=uid("L"),no=uid("L"),end=uid("L")
+        cond(n.test,yes,no);emit("label",yes);statement(n.body)
+        emit("jmp",end);emit("label",no);if(n.alt)statement(n.alt)
+        emit("label",end);break
+      }
+      case "While":{
+        let head=uid("L"),body=uid("L"),end=uid("L")
+        loops.push({break:end,continue:head})
+        emit("label",head);cond(n.test,body,end);emit("label",body)
+        statement(n.body);emit("jmp",head);emit("label",end);loops.pop();break
+      }
+      case "continue":case "break":
+        if(!loops.length)fail(n,13,n.kind+" 只能用于循环")
+        emit("jmp",loops.at(-1)[n.kind])
+    }
+  }
+  for(const n of ast.items){
+    if(n.kind==="Decl"){declare(n);continue}
+    let params=n.params.map(p=>({type:p.type,dims:shape(p),id:uid("$")+"_"+p.name}))
+    bind(n,{type:n.type,params})
+    scopes.push(new Map())
+    params.forEach((s,i)=>n.params[i]&&bind(n.params[i],s))
+    code=[];ret=n.type
+    n.body.items.forEach(statement)
+    if(code.at(-1)?.op!=="ret"){
+      if(ret==="void")emit("ret")
+      else emit("trap","缺少返回值")
+    }
+    const labels=new Map()
+    code.forEach(({op,args},i)=>{if(op==="label")labels.set(args[0],i)})
+    for(const {op,args} of code){
+      if(op==="br"||op==="jmp")for(const l of args.slice(op==="br"?1:0))if(!labels.has(l))throw Error("未定义标签 "+l)
+    }
+    functions.set(n.name,{params,code,labels,type:ret})
+    scopes.pop();code=globals
+  }
+  const main=functions.get("main")
+  if(!main||main.type!=="int"||main.params.length)fail(ast,13,"需要 int main()")
+  return {globals,functions,symbols}
+}
+function format(ir){
+  const lines=code=>code.map(({op,args,v,type})=>op==="label"?args[0]+":":"  "+(v?v+":"+type+" = ":"")+op+" "+args.map(x=>x??"?").join(", ")).join("\n")
+  return ["global\n"+lines(ir.globals),...Array.from(ir.functions,([name,f])=>
+    "function "+name+"("+f.params.map(p=>p.id+":"+p.type+p.dims.map(d=>"["+(d??"")+"]").join("")).join(", ")+") → "+f.type+"\n"+lines(f.code)+"\nend")].join("\n\n")
+}
+function hex(x){
+  if(!Number.isFinite(x))return String(x)
+  if(!x)return (Object.is(x,-0)?"-":"")+"0x0p+0"
+  let e=Math.floor(Math.log2(Math.abs(x)))
+  return (x<0?"-":"")+"0x"+(Math.abs(x)/2**e).toString(16)+"p"+(e>=0?"+":"")+e
+}
+function run(ir,input=""){
+  let output="",steps=0,cursor=0,cells=0
+  const global=new Map(),counts=new Map()
+  function read(float){
+    const re=float?/\s*[+-]?(?:0x[\da-f.]+p[+-]?\d+|(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)/iy:/\s*[+-]?\d+/y
+    re.lastIndex=cursor
+    let m=re.exec(input)
+    if(!m)throw Error("请输入有效的 "+(float?"float":"int")+" 数据")
+    cursor=re.lastIndex
+    let s=m[0].trim()
+    return float?Math.fround((s.startsWith("-")?-1:1)*number(s.replace(/^[+-]/,""))):Number(s)|0
+  }
+  function index(p,i){
+    if(i<0||p.offset+i>=p.data.length)throw Error("内存访问越界")
+    return p.offset+i
+  }
+  function load(p,i){
+    let v=p.data[index(p,i)]
+    if(v===undefined)throw Error("读取未初始化的局部变量")
+    return v
+  }
+  function io(name,a,b){
+    switch(name){
+      case "getint":return read(false)
+      case "getfloat":return read(true)
+      case "getch":return cursor<input.length?input.charCodeAt(cursor++):-1
+      case "getarray":case "getfarray":{
+        let n=read(false)
+        for(let i=0;i<n;i++)a.data[index(a,i)]=read(name==="getfarray")
+        return n
+      }
+      case "putarray":case "putfarray":
+        output+=a+":"
+        for(let i=0;i<a;i++){
+          const v=load(b,i)
+          output+=" "+(name==="putarray"?v:hex(v))
+          if(output.length>100000)throw Error("输出过长")
+        }
+        output+="\n";break
+      case "putint":output+=a;break
+      case "putfloat":output+=hex(a);break
+      case "putch":output+=String.fromCharCode(a&255)
+    }
+  }
+  function execute(f,args,depth){
+    if(depth>400)throw Error("超过递归深度限制")
+    const env=depth?new Map():global
+    f.params.forEach((p,i)=>env.set(p.id,p.dims.length?args[i]:{data:[args[i]],offset:0}))
+    const val=x=>typeof x==="string"?(x.startsWith("@")?global:env).get(x):x
+    for(let pc=0;pc<f.code.length;pc++){
+      if(++steps>2000000||output.length>100000)throw Error("超过演示执行限制")
+      const {op,args:a,v,type}=f.code[pc]
+      let [x,y,z,w]=a,r
+      switch(op){
+        case "alloc":{
+          if((cells+=z)>5000000)throw Error("超过演示内存限制")
+          let data=new Array(z)
+          if(w==="zero")data.fill(0)
+          env.set(x,{data,offset:0});break
+        }
+        case "addr":{
+          let p=val(x),i=val(y)
+          if(i<0||(w!==null&&i>=w))throw Error("数组下标越界 "+i)
+          r={data:p.data,offset:index(p,i*z)};break
+        }
+        case "store":{let p=val(y);p.data[index(p,z)]=val(x);break}
+        case "load":r=load(val(x),0);break
+        case "call":{
+          let argv=a.slice(1).map(val)
+          counts.set(x,(counts.get(x)||0)+1)
+          r=ir.functions.has(x)?execute(ir.functions.get(x),argv,depth+1):io(x,...argv);break
+        }
+        case "label":break
+        case "jmp":pc=f.labels.get(x);break
+        case "br":pc=f.labels.get(val(x)?y:z);break
+        case "ret":return val(x)
+        case "trap":throw Error(x)
+        default:r=cast(calc(op,val(x),val(y),type),type)
+      }
+      if(v)env.set(v,r)
+    }
+  }
+  execute({code:ir.globals,params:[]},[],0)
+  let exit=execute(ir.functions.get("main"),[],1)
+  return {exit,output,steps,calls:Object.fromEntries(counts)}
+}
+function compile(src){
+  const tokens=lex(src),ast=parse(tokens),ir=generate(ast)
+  return {tokens,ast,ir,tac:format(ir)}
+}
+return {lex,parse,generate,format,run,compile}
+})()
+if(typeof module!=="undefined")module.exports=SysY
+
+</script><script>
+const cases = [
+  {
+    "name": "factorial",
+    "src": "int fact(int n){if(n<=1)return 1;return n*fact(n-1);} int main(){putint(fact(5));putch(10);return 0;}\n",
+    "input": "",
+    "output": "120\n",
+    "exit": 0
+  },
+  {
+    "name": "sum_array",
+    "src": "int main(){int a[5]={1,2,3,4,5};int i=0,s=0;while(i<5){s=s+a[i];i=i+1;}putint(s);putch(10);return 0;}\n",
+    "input": "",
+    "output": "15\n",
+    "exit": 0
+  },
+  {
+    "name": "max_min",
+    "src": "int main(){int a[5]={1,2,3,4,5};int i=1,m=1,n=1;while(i<5){if(a[i]>m)m=a[i];if(a[i]<n)n=a[i];i=i+1;}putint(m);putch(32);putint(n);putch(10);return 0;}\n",
+    "input": "",
+    "output": "5 1\n",
+    "exit": 0
+  },
+  {
+    "name": "getint_demo",
+    "src": "int fact(int n){if(n<=1)return 1;return n*fact(n-1);} int main(){putint(fact(getint()));putch(10);return 0;}\n",
+    "input": "6\n",
+    "output": "720\n",
+    "exit": 0
+  },
+  {
+    "name": "float_array",
+    "src": "float sum(float a[][3],int n){int i=0,j;float s=0;while(i<n){j=0;while(j<3){s=s+a[i][j];j=j+1;}i=i+1;}return s;} int main(){float a[2][3]={{1.5},{2.5,3}};float x=sum(a,2);putfloat(x);putch(10);return 0;}\n",
+    "input": "",
+    "output": "0x1.cp+2\n",
+    "exit": 0
+  },
+  {
+    "name": "short_circuit",
+    "src": "int count; int tick(){count=count+1;return 1;} int main(){count=0;if(0 && tick())count=99;if(1 || tick()){}putint(count);putch(10);return 0;}\n",
+    "input": "",
+    "output": "0\n",
+    "exit": 0
+  },
+  {
+    "name": "global_zero",
+    "src": "int x; int y; int main(){y=x+1;putint(y);putch(10);return 0;}\n",
+    "input": "",
+    "output": "1\n",
+    "exit": 0
+  },
+  {
+    "name": "conversion",
+    "src": "int main(){float f=3;int i=1.75;putfloat(f+2);putch(32);putint(i);putch(10);return 0;}\n",
+    "input": "",
+    "output": "0x1.4p+2 1\n",
+    "exit": 0
+  },
+  {
+    "name": "io_numbers",
+    "src": "int main(){float a[3];int n=getfarray(a);putfarray(n,a);return 0;}\n",
+    "input": "3 1e2 0x1.8p+1 -2.5\n",
+    "output": "3: 0x1.9p+6 0x1.8p+1 -0x1.4p+1\n",
+    "exit": 0
+  },
+  {
+    "name": "const_break",
+    "src": "const int N=5;int main(){int i=0,s=0;while(i<N){i=i+1;if(i==2)continue;if(i==5)break;s=s+i;}putint(s);putch(10);return 0;}\n",
+    "input": "",
+    "output": "8\n",
+    "exit": 0
+  },
+  {
+    "name": "arithmetic",
+    "input": "",
+    "output": "19",
+    "exit": 0,
+    "src": "const int scale = 010;\nint main() {\n    putint(scale * 2 + 0x3);\n    return 0;\n}"
+  },
+  {
+    "name": "branch",
+    "input": "-8\n",
+    "output": "8",
+    "exit": 0,
+    "src": "int main() {\n    int x = getint();\n    if (x < 0) putint(-x);\n    else putint(x);\n    return 0;\n}"
+  },
+  {
+    "name": "odd_sum",
+    "input": "",
+    "output": "9",
+    "exit": 0,
+    "src": "int main() {\n    int i = 0, s = 0;\n    while (1) {\n        i = i + 1;\n        if (i > 6) break;\n        if (i % 2 == 0) continue;\n        s = s + i;\n    }\n    putint(s);\n    return 0;\n}"
+  },
+  {
+    "name": "fib",
+    "input": "7\n",
+    "output": "13\n",
+    "exit": 0,
+    "src": "int fib(int n) {\n    if (n <= 1) return n;\n    return fib(n - 1) + fib(n - 2);\n}\n\nint main() {\n    int n = getint();\n    putint(fib(n));\n    putch(10);\n    return 0;\n}"
+  },
+  {
+    "name": "matrix",
+    "input": "",
+    "output": "5",
+    "exit": 0,
+    "src": "float diag(float a[][2]) {\n    return a[0][0] + a[1][1];\n}\nint main() {\n    float a[2][2] = {{2}, {0, 3.75}};\n    int result = diag(a);\n    putint(result);\n    return 0;\n}"
+  },
+  {
+    "name": "scope",
+    "input": "",
+    "output": "31",
+    "exit": 0,
+    "src": "int x = 1;\nint main() {\n    { int x = 3; putint(x); }\n    putint(x);\n    return 0;\n}"
+  },
+  {
+    "name": "array_io",
+    "input": "3 5 8 9\n",
+    "output": "3: 5 8 9\n",
+    "exit": 0,
+    "src": "int main() {\n    int a[4];\n    int n = getarray(a);\n    putarray(n, a);\n    return 0;\n}"
+  },
+  {
+    "name": "rv_0",
+    "input": "0\n",
+    "output": "12\n",
+    "exit": 0,
+    "src": "int f(int x) {\n    int y = x + 0;\n    int z = 3 * 4;\n    return y + z;\n}\nint main() {\n    int x = getint();\n    putint(f(x));\n    putch(10);\n    return 0;\n}\n"
+  },
+  {
+    "name": "rv_5",
+    "input": "5\n",
+    "output": "17\n",
+    "exit": 0,
+    "src": "int f(int x) {\n    int y = x + 0;\n    int z = 3 * 4;\n    return y + z;\n}\nint main() {\n    int x = getint();\n    putint(f(x));\n    putch(10);\n    return 0;\n}\n"
+  },
+  {
+    "name": "rv_-5",
+    "input": "-5\n",
+    "output": "7\n",
+    "exit": 0,
+    "src": "int f(int x) {\n    int y = x + 0;\n    int z = 3 * 4;\n    return y + z;\n}\nint main() {\n    int x = getint();\n    putint(f(x));\n    putch(10);\n    return 0;\n}\n"
+  },
+  {
+    "name": "rv_100",
+    "input": "100\n",
+    "output": "112\n",
+    "exit": 0,
+    "src": "int f(int x) {\n    int y = x + 0;\n    int z = 3 * 4;\n    return y + z;\n}\nint main() {\n    int x = getint();\n    putint(f(x));\n    putch(10);\n    return 0;\n}\n"
+  },
+  {
+    "name": "E1",
+    "error": 1,
+    "src": "int main() {\n    x=1;\n    return 0;\n}"
+  },
+  {
+    "name": "E2",
+    "error": 2,
+    "src": "int main() {\n    int x,x;\n    return 0;\n}"
+  },
+  {
+    "name": "E3",
+    "error": 3,
+    "src": "int main() {\n    absent();\n    return 0;\n}"
+  },
+  {
+    "name": "E4",
+    "error": 4,
+    "src": "int f(){return 0;} int f(){return 1;} int main(){return 0;}"
+  },
+  {
+    "name": "E5",
+    "error": 5,
+    "src": "int main() {\n    int x; x();\n    return 0;\n}"
+  },
+  {
+    "name": "E6",
+    "error": 6,
+    "src": "int main() {\n    putint(putch);\n    return 0;\n}"
+  },
+  {
+    "name": "E7",
+    "error": 7,
+    "src": "int main() {\n    int a[2]; a[1.5]=0;\n    return 0;\n}"
+  },
+  {
+    "name": "E8",
+    "error": 8,
+    "src": "int main() {\n    int x; x[0]=1;\n    return 0;\n}"
+  },
+  {
+    "name": "E9",
+    "error": 9,
+    "src": "int main() {\n    putint();\n    return 0;\n}"
+  },
+  {
+    "name": "E10",
+    "error": 10,
+    "src": "void f(){return 1;} int main(){return 0;}"
+  },
+  {
+    "name": "E11",
+    "error": 11,
+    "src": "int main() {\n    int x=putch(65)+1;\n    return 0;\n}"
+  },
+  {
+    "name": "E12",
+    "error": 12,
+    "src": "int main() {\n    int a[2]; a=1;\n    return 0;\n}"
+  },
+  {
+    "name": "E13",
+    "error": 13,
+    "src": "int main() {\n    const int x=1; x=2;\n    return 0;\n}"
+  },
+  {
+    "name": "negative_34",
+    "src": "int main(){\n    @\n    return 0;\n}",
+    "error": "A"
+  },
+  {
+    "name": "negative_35",
+    "src": "int main(){\n    /*\n    return 0;\n}",
+    "error": "A"
+  },
+  {
+    "name": "negative_36",
+    "src": "int main(){\n    09;\n    return 0;\n}",
+    "error": "A"
+  },
+  {
+    "name": "negative_37",
+    "src": "int main(){\n    1e+;\n    return 0;\n}",
+    "error": "A"
+  },
+  {
+    "name": "negative_38",
+    "src": "int main(){\n    4294967296;\n    return 0;\n}",
+    "error": "A"
+  },
+  {
+    "name": "negative_39",
+    "src": "int main(){\n    int x=;\n    return 0;\n}",
+    "error": "B"
+  },
+  {
+    "name": "negative_40",
+    "src": "int main(){\n    int a[2;\n    return 0;\n}",
+    "error": "B"
+  },
+  {
+    "name": "negative_41",
+    "src": "int main(){\n    int x\n    return 0;\n}",
+    "error": "B"
+  },
+  {
+    "name": "negative_42",
+    "src": "int main(){\n    int x=1<2;\n    return 0;\n}",
+    "error": "B"
+  },
+  {
+    "name": "negative_43",
+    "src": "int main(){\n    break;\n    return 0;\n}",
+    "error": 13
+  },
+  {
+    "name": "negative_44",
+    "src": "int main(){\n    continue;\n    return 0;\n}",
+    "error": 13
+  },
+  {
+    "name": "negative_45",
+    "src": "int main(){\n    int a[0];\n    return 0;\n}",
+    "error": 13
+  },
+  {
+    "name": "negative_46",
+    "src": "int main(){\n    int n=3;int a[n];\n    return 0;\n}",
+    "error": 13
+  },
+  {
+    "name": "negative_47",
+    "src": "int main(){\n    int a[1]={1,2};\n    return 0;\n}",
+    "error": 13
+  },
+  {
+    "name": "negative_48",
+    "src": "int main(){\n    int a[2];getfarray(a);\n    return 0;\n}",
+    "error": 9
+  }
+]
+
+</script><script>
+"use strict"
+const $=id=>document.getElementById(id)
+const src=$("src"),input=$("input"),select=$("examples")
+const esc=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+const names=["递归 · 阶乘","数组求和","最大值与最小值","输入与阶乘","浮点数组","短路求值","全局补零","隐式转换","浮点输入输出","常量与循环","算术与进制","条件分支","奇数求和","递归 · 斐波那契","二维数组","块作用域","数组读写"]
+const title=(t,i)=>names[i]|| (t.name.startsWith("rv_")?"目标分析 · "+t.input.trim():t.name+" · 诊断 "+t.error)
+const lessons=[
+ {tab:4,ids:[13,10,11,12,14,15,16],hint:"从源码到输出 · 默认输入 7，改成 8 后重新运行，比较返回值、标准输出和递归次数。"},
+ {tab:0,ids:[10,8,9,0],hint:"观察 Token · 找到 010 和 0x3 的值与位置，将 010 改成 09，观察 A 类诊断。"},
+ {tab:1,ids:[10,11,12,0,14],hint:"展开语法树 · 查看加法下的乘法节点，再删除分号重新编译，观察 B 类诊断。"},
+ {tab:3,ids:[5,15,14,7,4,1,2,3,6,8,9,16,0,13],hint:"检查语义 · 短路示例中把 0 && 改为 1 &&，比较 tick 调用次数。切换到块作用域可查看同名符号。"},
+ {tab:4,ids:[18,17,19,20],hint:"跟踪函数 f · 改变输入，比较优化前后的中间值，再对照 RV64 栈帧与指令。"}
+]
+function owner(t,i){
+ if(t.error)return t.error==="A"?1:t.error==="B"?2:3
+ if([0,11,12].includes(i))return 2
+ if([8,10].includes(i))return 1
+ if([14,15,16].includes(i))return 3
+ return lessons.findIndex(l=>l.ids.includes(i))
+}
+cases.forEach((t,i)=>{if(t.error)lessons[owner(t,i)].ids.push(i)})
+const drafts=new Map()
+let record,tab,stage=-1
+function openStage(next,chosen){
+ if(stage>=0)drafts.set(stage,{i:+select.value,src:src.value,input:input.value,tab})
+ stage=next
+ const lesson=lessons[stage],draft=chosen===undefined?drafts.get(stage):null
+ switchTab("#stages button",stage)
+ $("hint").textContent=lesson.hint
+ $("prev").disabled=stage===0
+ $("next").disabled=stage===lessons.length-1
+ $("focusTab").hidden=lesson.tab!==4
+ $("focusTab").textContent=stage===0?"接口概览":"优化分析"
+ tab=draft?.tab??lesson.tab
+ switchTab("#tabs button",tab)
+ select.replaceChildren()
+ for(const bad of [false,true]){
+   const ids=lesson.ids.filter(i=>!!cases[i].error===bad)
+   if(!ids.length)continue
+   const group=document.createElement("optgroup")
+   group.label=bad?"错误诊断":"演示程序"
+   for(const i of ids)group.append(new Option(title(cases[i],i),i))
+   select.append(group)
+ }
+ loadCase(chosen??draft?.i??lesson.ids[0],draft)
+}
+document.querySelectorAll("#stages button").forEach((el,i)=>el.onclick=()=>openStage(i))
+$("prev").onclick=()=>openStage(Math.max(0,stage-1))
+$("next").onclick=()=>openStage(Math.min(lessons.length-1,stage+1))
+function switchTab(selector,i){
+ document.querySelectorAll(selector).forEach((el,j)=>el.classList.toggle("active",i===j))
+}
+function page(i){
+ switchTab("nav button",i)
+ document.querySelectorAll("section").forEach((el,j)=>el.hidden=i!==j)
+}
+document.querySelectorAll("nav button").forEach((el,i)=>el.onclick=()=>page(i))
+document.querySelectorAll("#tabs button").forEach((el,i)=>el.onclick=()=>{
+ tab=i;switchTab("#tabs button",i);render()
+})
+function table(head,rows){
+ return "<thead><tr>"+head.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>"+rows.map(row=>"<tr>"+row.map(x=>"<td>"+esc(x)+"</td>").join("")+"</tr>").join("")+"</tbody>"
+}
+function tree(n,depth=0,key=""){
+ const children=Object.entries(n).flatMap(([k,x])=>Array.isArray(x)?x.map(v=>[k,v]):x&&typeof x==="object"?[[k,x]]:[])
+ const label=[n.kind,n.fixed?"const":"",n.type,n.name,n.op,n.kind==="Number"?n.value:""].filter(x=>x!==undefined&&x!=="").join(" ")
+ return "<details "+(depth<4?"open":"")+"><summary><small>"+key+" </small><strong>"+esc(label)+"</strong> <small> L"+n.line+"</small></summary>"+children.map(([k,x])=>x?tree(x,depth+1,k):"[]").join("")+"</details>"
+}
+function focusView(){
+ const {tokens,ast,symbols,tac,result,input,source}=record
+ if(stage===0){
+   return '<div class="overview"><h3>编译流程</h3><table>'+table(["阶段","当前程序的产物"],[
+    ["4.2 词法分析",tokens.length+" 个 Token（含 EOF）"],
+    ["4.3 语法分析",ast.items.length+" 项顶层声明"],
+    ["4.4 语义检查",symbols.length+" 个符号"],
+    ["4.4 中间代码",tac.split("\n").length+" 行 TAC"]
+   ])+'</table><h3>输入与输出</h3><pre>'+esc("stdin   "+JSON.stringify(input)+"\nstdout  "+JSON.stringify(result.output)+"\nmain    "+result.exit)+'</pre><p>程序从 int main() 开始执行。putint 写入标准输出，return 给出函数返回值。</p></div>'
+ }
+ if(source!==cases[+select.value].src)return "源码已修改。教材分析只适用于原始函数 f，请重置示例或切换到中间代码查看当前程序。"
+ const x=Number(input.trim().match(/^[+-]?\d+/)?.[0])|0
+ return '<div class="overview"><h3>f('+x+') · 优化前后对照</h3><table>'+table(["原始 TAC","值","优化后"],[
+  ["t1 = x + 0",x,"直接使用 x"],["t2 = 3 × 4",12,"折叠为 12"],["t3 = t1 + t2",(x+12)|0,"x + 12"]
+ ])+'</table><h3>RV64 · 叶函数</h3><pre>addiw a0, a0, 12\nret</pre><p>参数和返回值都在 a0。原函数将 sp 下移 16 字节，依次保存 x、y、z，返回前恢复 sp。优化后省去这个栈帧，指令从 14 行减至 2 行。</p><small>教材汇编为人工跟踪。下方结果来自本项目的 TAC 解释器。</small></div>'
+}
+function render(){
+ const {tokens,ast,symbols,tac,error}=record
+ const v=$("view")
+ v.scrollTop=0
+ v.textContent=error||"修改后请重新编译"
+ if(tab===4){
+   $("meta").textContent=stage===0?"4.1 · 规范与阶段接口":"4.5 · 教材示例与目标代码"
+   if(record.result)v.innerHTML=focusView()
+   return
+ }
+ $("meta").textContent=["Token · 词法单元","AST · 抽象语法树","Symbols · 声明信息","TAC · 带类型三地址码"][tab]
+ if(![tokens,ast,symbols,tac][tab])return
+ if(tab===0)v.innerHTML="<table>"+table(["行 : 列","类别","原文","值"],tokens.map(t=>[t.line+" : "+t.col,t.kind,t.text,t.value??"—"]))+"</table>"
+ if(tab===1)v.innerHTML=tree(ast)
+ if(tab===2){
+   const type=s=>s.type+s.dims.map(d=>"["+(d??"")+"]").join("")
+   v.innerHTML="<table>"+table(["名称","类型","层级","位置 / 编号"],symbols.map(s=>[s.name,s.params?"("+s.params.map(type).join(", ")+") → "+s.type:(s.fixed?"const ":"")+type(s),s.level,s.id||"L"+s.line]))+"</table>"
+ }
+ if(tab===3)v.innerHTML="<pre>"+esc(tac).replace(/\b(function|global|end|ret|call|jmp|br|load|store|addr|alloc|label|trap|i2f|f2i)\b/g,"<b>$1</b>").replace(/(%\d+|L\d+)/g,"<em>$1</em>")+"</pre>"
+ const count=document.createElement("span")
+ count.textContent=[tokens.length+" 个单元",ast?.items.length+" 项顶层声明",symbols?.length+" 个符号",tac?.split("\n").length+" 行"][tab]
+ $("meta").append(count)
+}
+function highlight(){
+ $("lines").textContent=src.value.split("\n").map((_,i)=>i+1).join("\n")
+ const re=/\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)|\b(?:int|void|float|const|if|else|while|return|continue|break)\b|\b[A-Za-z_]\w*(?=\s*\()|\b\d[\w.]*/g
+ $("highlight").innerHTML=esc(src.value).replace(re,m=>'<span class="'+(m.startsWith("/")?"comment":/^\d/.test(m)?"num":/^(int|void|float|const|if|else|while|return|continue|break)$/.test(m)?"kw":"fn")+'">'+m+"</span>")+"\n"
+ $("position").textContent=src.value.split("\n").length+" 行  ·  UTF-8"
+ sync()
+}
+function sync(){
+ $("lines").scrollTop=$("highlight").scrollTop=src.scrollTop
+ $("highlight").scrollLeft=src.scrollLeft
+}
+function showResult(label,output,stats="",bad=false){
+ $("badge").textContent=label;$("badge").className=bad?"bad":""
+ $("output").textContent=output;$("stats").textContent=stats
+}
+function dirty(){
+ record={};render();showResult("待运行","按 Ctrl + Enter 编译当前程序")
+ $("save").disabled=true
+}
+function run(){
+ const r=record={source:src.value,input:input.value}
+ try{
+   r.tokens=SysY.lex(src.value)
+   r.ast=SysY.parse(r.tokens)
+   const ir=SysY.generate(r.ast)
+   r.symbols=ir.symbols;r.tac=SysY.format(ir)
+   const result=r.result=SysY.run(ir,input.value)
+   const calls=Array.from(ir.functions.keys()).filter(x=>x!=="main").map(x=>x+" × "+(result.calls[x]||0))
+   showResult("✓ 运行成功",result.output||"（无标准输出）",[...calls,"执行 "+result.steps+" 步","返回值 "+result.exit].join("　·　"))
+ }catch(e){
+   r.error=e.message
+   showResult(e.code==="A"?"词法错误":e.code==="B"?"语法错误":e.code?"语义错误":r.tac?"运行失败":"编译失败",e.message,"",true)
+ }
+ $("save").disabled=false;render()
+}
+// 公开样例大多压成一行，仅在编辑区为这些无注释程序添加换行。
+function pretty(s){
+ let depth=0,out=""
+ const split=s.replace(/=\s*\{[^;]*;|\)\s*\{|[;}]/g,m=>m+"\n")
+ for(const part of split.split("\n")){
+   const line=part.trim()
+   if(!line)continue
+   if(line.endsWith("}"))depth--
+   out+="    ".repeat(depth)+line+"\n"
+   if(line.endsWith("{"))depth++
+ }
+ return out.trimEnd()
+}
+function loadCase(i,draft){
+ select.value=i
+ const t=cases[i]
+ src.value=draft?.src??(i<10?pretty(t.src):t.src);input.value=draft?.input??t.input??""
+ $("filename").textContent=t.name+".sy"
+ src.scrollTop=src.scrollLeft=0
+ highlight();run()
+}
+select.onchange=$("reset").onclick=()=>{
+ tab=stage===3&&+select.value===15?2:lessons[stage].tab
+ switchTab("#tabs button",tab)
+ loadCase(+select.value)
+}
+src.onscroll=sync
+src.oninput=()=>{highlight();dirty()}
+input.oninput=dirty
+src.onkeydown=e=>{
+ if(e.key==="Tab"){e.preventDefault();src.setRangeText("    ",src.selectionStart,src.selectionEnd,"end");src.oninput()}
+}
+document.onkeydown=e=>{if(e.ctrlKey&&e.key==="Enter"&&!document.querySelector("section").hidden){e.preventDefault();run()}}
+$("run").onclick=run
+$("save").onclick=()=>{
+ const a=document.createElement("a")
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:"application/json"}))
+ a.download=cases[select.value].name+".json";a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$("batch").onclick=()=>{
+ let pass=0
+ const rows=cases.map((t,i)=>{
+   const expected=t.error?"诊断 "+t.error:JSON.stringify(t.output)+" / "+t.exit
+   let actual
+   try{
+     let r=SysY.run(SysY.compile(t.src).ir,t.input)
+     actual=JSON.stringify(r.output)+" / "+r.exit
+   }catch(e){actual=e.code?"诊断 "+e.code:e.message}
+   if(expected===actual)pass++
+   return {i,stage:owner(t,i),cells:[title(t,i),"4."+(owner(t,i)+1),expected,actual,expected===actual?"✓ 通过":"失败"]}
+ }).sort((a,b)=>a.stage-b.stage)
+ $("results").innerHTML=table(["程序","分组","预期输出 / 返回值","实际结果","状态"],rows.map(r=>r.cells))
+ document.querySelectorAll("#results tbody tr").forEach((row,i)=>{
+   const b=document.createElement("button")
+   const test=rows[i]
+   b.textContent=test.cells[0];b.onclick=()=>{page(0);openStage(test.stage,test.i);window.scrollTo(0,0)}
+   row.cells[0].replaceChildren(b)
+   row.cells[4].style.color=test.cells[4]==="失败"?"#bf3232":"#06796b"
+ })
+ $("summary").textContent=pass+" / "+cases.length+" 通过　·　10 组公开程序，7 组自编程序，4 组共同分析，28 组错误诊断"
+}
+openStage(0)
+
+</script>
+</html>
